@@ -1,0 +1,92 @@
+namespace logs
+
+priv const MAX_LINE: u64 = 1048576
+priv const MAX_RETAINED_BYTES: u64 = 67108864
+
+priv struct Framer {
+    priv pending: std.bytes.Bytes = std.bytes.Bytes.new(),
+    priv oversized: bool = false,
+    priv line: u64 = 0,
+}
+
+priv fn ingest(path: str, args: Args, predicate: Predicate, mut report: Report) needs { std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError } {
+    let frame = Framer {}
+    let chunk = std.bytes.Bytes.new()
+    if path == "-" {
+        loop {
+            chunk.clear()
+            let got = std.sys.Stdio.read_in_max(mut chunk, 65536)?
+            if got == 0 { break }
+            feed(chunk, path, args, predicate, mut frame, mut report)
+        }
+    } else {
+        let fd = std.sys.Fs.open(path, .Read)?
+        defer { std.sys.Fs.close_quiet(move fd) }
+        loop {
+            chunk.clear()
+            let got = std.sys.Fs.read_some(fd, mut chunk)?
+            if got == 0 { break }
+            feed(chunk, path, args, predicate, mut frame, mut report)
+        }
+    }
+    if !frame.pending.is_empty() || frame.oversized { finish_line(path, args, predicate, mut frame, mut report) }
+}
+
+priv fn feed(chunk: std.bytes.Bytes, path: str, args: Args, p: Predicate, mut f: Framer, mut r: Report) {
+    for b in chunk.view_of() {
+        if b == '\n' { finish_line(path, args, p, mut f, mut r) }
+        else if !f.oversized {
+            if f.pending.len() >= MAX_LINE { f.oversized = true; f.pending.clear() }
+            else { f.pending.push_byte(b) }
+        }
+    }
+}
+
+priv fn finish_line(path: str, args: Args, p: Predicate, mut f: Framer, mut r: Report) {
+    f.line += 1
+    r.lines += 1
+    if f.oversized { r.oversized += 1 }
+    else {
+        match try f.pending.to_str() {
+            .Err(_) => { r.invalid_utf8 += 1 },
+            .Ok(text) => {
+                let raw = if text.ends_with("\r") { text[0..(text.len() - 1)].clone() } else { text.clone() }
+                if raw.trim().is_empty() { r.blank += 1 }
+                else {
+                    let record = parse_record(raw, path, f.line)
+                    if record.malformed_json { r.malformed_json += 1 }
+                    if accepts(record, args.search, args.level, p) {
+                        r.matched += 1
+                        if r.records.len() >= args.limit || raw.len() > MAX_RETAINED_BYTES - r.retained_bytes { r.dropped += 1 }
+                        else { r.retained_bytes += raw.len(); r.records.push(move record) }
+                    }
+                }
+            },
+        }
+    }
+    f.pending.clear()
+    f.oversized = false
+}
+
+priv fn build_groups(mut report: Report) {
+    let candidates: Vec<Group> = []
+    for i in 0..report.records.len() {
+        let r = report.records[i]
+        candidates.push(Group { pattern: pattern(r.message), level: r.level.clone(), count: 1, first_record: i })
+    }
+    candidates.sort_by { a, b =>
+        if a.level != b.level { a.level.cmp(b.level) }
+        else if a.pattern != b.pattern { a.pattern.cmp(b.pattern) }
+        else { a.first_record.cmp(b.first_record) }
+    }
+    report.groups.clear()
+    for g in candidates {
+        let n = report.groups.len()
+        if n > 0 && report.groups[n - 1].pattern == g.pattern && report.groups[n - 1].level == g.level {
+            report.groups[n - 1].count += 1
+        } else { report.groups.push(g.clone()) }
+    }
+    report.groups.sort_by { a, b =>
+        if a.count == b.count { a.first_record.cmp(b.first_record) } else { b.count.cmp(a.count) }
+    }
+}

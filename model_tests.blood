@@ -1,0 +1,70 @@
+namespace logs
+
+test "JSON aliases nested fields and escaped message" {
+    let record = parse_record(r#"{"severity":"WARNING","msg":"hello\n世界","time":"2026-12-27"}"#, "app", 7)
+    assert record.structured
+    assert record.level == "warn"
+    assert record.message == "hello\n世界"
+    assert record.line == 7
+    let p = parse_predicate("http.status >= 500")?
+    assert accepts(parse_record(r#"{"http":{"status":503}}"#, "a", 1), "", "", p)
+    assert !accepts(parse_record(r#"{"http":{"status":"503"}}"#, "a", 1), "", "", p)
+}
+
+test "malformed JSON remains inspectable and missing fields never match" {
+    let r = parse_record("{bad ERROR request 42", "a", 2)
+    assert r.malformed_json && !r.structured
+    assert r.raw == "{bad ERROR request 42"
+    assert r.level == "error"
+    assert !accepts(r, "", "", parse_predicate("status != 200")?)
+    assert accepts(r, "REQUEST", "warn", Predicate {})
+}
+
+test "predicates preserve strings and reject invalid comparisons" {
+    let r = parse_record(r#"{"service":"api worker","status":503}"#, "a", 1)
+    assert accepts(r, "", "", parse_predicate("service = \"api worker\"")?)
+    assert accepts(r, "", "", parse_predicate("status = 503")?)
+    assert !accepts(r, "", "", parse_predicate("status < 500")?)
+    assert (try parse_predicate("status > nope")).is_err()
+    assert (try parse_predicate("status")).is_err()
+    assert accepts(parse_record(r#"{"message":"a >= b"}"#, "a", 1), "", "", parse_predicate("message = \"a >= b\"")?)
+}
+
+test "framing across chunks preserves physical locations and CRLF" {
+    let args = cli.parse<Args>(["--limit", "2"])?
+    let f = Framer {}
+    let r = Report {}
+    feed(std.bytes.Bytes.new(), "a", args, Predicate {}, mut f, mut r)
+    let chunk = std.bytes.Bytes.new()
+    chunk.push_str("INFO h")
+    feed(chunk, "a", args, Predicate {}, mut f, mut r)
+    chunk.clear()
+    chunk.push_str("ello\r\n\nERROR 42\nERROR 43\n")
+    feed(chunk, "a", args, Predicate {}, mut f, mut r)
+    assert r.lines == 4 && r.blank == 1
+    assert r.matched == 3 && r.dropped == 1
+    assert r.records[0].raw == "INFO hello"
+    assert r.records[1].line == 3
+}
+
+test "grouping respects severity counts and deterministic tie order" {
+    let r = Report {}
+    for text in ["ERROR failed 42", "ERROR failed 99", "WARN failed 10", "INFO ready"] {
+        r.records.push(parse_record(text, "a", r.records.len() + 1))
+    }
+    build_groups(mut r)
+    assert r.groups.len() == 3
+    assert r.groups[0].count == 2
+    assert r.groups[0].pattern == "ERROR failed <n>"
+    assert r.groups[1].first_record == 2
+    assert pattern("世界 123 4.5") == "世界 <n> <n>.<n>"
+}
+
+test "terminal content is escaped but JSON export preserves originals" {
+    assert safe("hello\u{1b}[2J\rworld") == "hello?[2J?world"
+    assert clipped("世界 world", 4) == "世…"
+    let r = Report {}
+    r.records.push(parse_record("ERROR hello\u{1b}", "a", 1))
+    let encoded = std.json.encode(r)
+    assert encoded.contains("\\u001b")
+}

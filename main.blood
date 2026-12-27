@@ -1,0 +1,72 @@
+namespace logs
+
+@derive(cli.Command)
+priv struct Args {
+    /// Input files; - reads stdin. With no files, read stdin.
+    @cli.Command(positional: true, allow_non_letter_hyphens: true)
+    priv files: Vec<str>,
+    /// Case-insensitive substring search across original lines.
+    priv search: str = "",
+    /// Minimum severity: trace, debug, info, warn, error, fatal.
+    priv level: str = "",
+    /// Field predicate, for example 'status >= 500' or 'service = api'.
+    @cli.Command(long: "where") priv predicate: str = "",
+    /// Show recurring message patterns, ranked by frequency.
+    priv groups: bool,
+    /// Emit a JSON report, including originals and source locations.
+    priv json: bool,
+    /// Browse records and groups using terminal commands.
+    priv interactive: bool,
+    /// Maximum retained matching records (1..100000).
+    priv limit: u64 = 10000,
+    /// Show usage.
+    @cli.Command(short: "h") priv help: bool,
+    /// Show version.
+    @cli.Command(short: "V") priv version: bool,
+}
+
+priv const HELP: str = "logs 0.1.0 — investigate noisy logs\n\nUsage: logs [FILES...] [OPTIONS]\n\n  --search TEXT       case-insensitive substring search\n  --level LEVEL       minimum trace/debug/info/warn/error/fatal\n  --where EXPR        JSON field comparison, e.g. 'status >= 500'\n  --groups            rank normalized message patterns\n  --json              export report as JSON\n  --interactive       browse in a terminal (file input required)\n  --limit N           retain first N matches (default 10000, max 100000)\n  -h, --help          show help\n  -V, --version       show version\n\nWith no file, or -, read stdin to EOF. Filters combine with AND.\nExit: 0 matches found, 1 no matches, 2 usage/input error.\n"
+
+priv struct Fault { priv message: str }
+
+pub fn main() -> u8 {
+    provide { std.sys.Host } {
+        try { run()? } catch {
+            cli.Usage { message, code, .. } => {
+                std.sys.Stdio.eprintln(message)
+                code
+            },
+            Fault { message } => {
+                std.sys.Stdio.eprintln("logs: $message")
+                2
+            },
+            std.sys.IoError { kind, path, .. } => {
+                std.sys.Stdio.eprintln("logs: ${safe(path)}: ${kind.message()}")
+                2
+            },
+        }
+    }
+}
+
+priv fn run() -> u8 needs { std.sys.Env, std.sys.Stdio, std.sys.Fs } fails { cli.Usage, Fault, std.sys.IoError } {
+    let args = cli.parse<Args>(std.os.args())?
+    if args.help { std.sys.Stdio.write_out(HELP)?; return 0 }
+    if args.version { std.sys.Stdio.write_out("logs 0.1.0\n")?; return 0 }
+    if args.limit == 0 || args.limit > 100000 { fail Fault { message: "--limit must be 1..100000" } }
+    if !args.level.is_empty() && severity(args.level) == 0 { fail Fault { message: "unknown --level; use trace/debug/info/warn/error/fatal" } }
+    let predicate = parse_predicate(args.predicate)?
+    if args.interactive && (args.json || args.groups) { fail Fault { message: "--interactive cannot combine with --json or --groups" } }
+    let files = args.files.clone()
+    if files.is_empty() { files.push("-") }
+    if args.interactive && (files.contains("-") || !std.sys.Stdio.is_tty(0) || !std.sys.Stdio.is_tty(1)) {
+        fail Fault { message: "--interactive requires file input and a terminal on stdin/stdout" }
+    }
+    if files.contains("-") && std.sys.Stdio.is_tty(0) { fail Fault { message: "specify a file, or pipe logs to stdin; see --help" } }
+    let report = Report {}
+    for file in files { ingest(file, args, predicate, mut report)? }
+    build_groups(mut report)
+    if args.interactive { browse(report)? }
+    else if args.json { std.sys.Stdio.write_out("${std.json.encode(report)}\n")? }
+    else { std.sys.Stdio.write_out(render(report, args.groups, 0, 40))? }
+    if report.records.is_empty() { 1 } else { 0 }
+}

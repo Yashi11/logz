@@ -1,0 +1,163 @@
+namespace logs
+
+@derive(std.Json)
+priv struct Record {
+    priv source: str,
+    priv line: u64,
+    priv level: str,
+    priv timestamp: str,
+    priv message: str,
+    priv raw: str,
+    priv structured: bool,
+    priv malformed_json: bool,
+}
+
+@derive(std.Json)
+priv struct Group {
+    priv pattern: str,
+    priv level: str,
+    priv count: u64,
+    priv first_record: u64,
+}
+
+@derive(std.Json)
+priv struct Report {
+    priv lines: u64 = 0,
+    priv blank: u64 = 0,
+    priv oversized: u64 = 0,
+    priv invalid_utf8: u64 = 0,
+    priv malformed_json: u64 = 0,
+    priv matched: u64 = 0,
+    priv dropped: u64 = 0,
+    priv retained_bytes: u64 = 0,
+    priv records: Vec<Record> = [],
+    priv groups: Vec<Group> = [],
+}
+
+priv fn lower(s: str) -> str { std.text.ascii_lower_str(s) }
+
+priv fn severity(s: str) -> u64 {
+    match lower(s) {
+        "trace" => 1,
+        "debug" => 2,
+        "info" | "information" => 3,
+        "warn" | "warning" => 4,
+        "error" | "err" => 5,
+        "fatal" | "critical" | "panic" => 6,
+        _ => 0,
+    }
+}
+
+priv fn level_name(n: u64) -> str {
+    match n { 1 => "trace", 2 => "debug", 3 => "info", 4 => "warn", 5 => "error", 6 => "fatal", _ => "unknown" }
+}
+
+priv fn value_text(v: std.json.Value) -> str {
+    match v { .Str { value } => value.clone(), _ => std.json.encode(v) }
+}
+
+priv fn field(v: std.json.Value, path: str) -> Option<std.json.Value> {
+    // Exact keys win, so a literal key containing a dot remains accessible.
+    if (try v.get(path)).ok() is .Some(found) { return .Some(found) }
+    let current = v.clone()
+    for key in path.split(".") {
+        let .Some(next) = (try current.get(key)).ok() else { return .None }
+        current = move next
+    }
+    .Some(move current)
+}
+
+priv fn first_text(v: std.json.Value, names: Vec<str>) -> str {
+    for name in names {
+        if field(v, name) is .Some(value) { return value_text(value) }
+    }
+    ""
+}
+
+priv fn parse_record(raw: str, source: str, line: u64) -> Record {
+    let data = std.json.decode_value_bytes(std.bytes.of_str(raw), 32) ?? .Null
+    let structured = data is .Object { .. }
+    let message = if structured { first_text(data, ["message", "msg", "log"]) } else { "" }
+    let level = if structured { severity(first_text(data, ["level", "severity", "log.level"])) } else { 0 }
+    if level == 0 {
+        for token in lower(raw).replace("[", " ").replace("]", " ").replace(":", " ").split(" ") {
+            level = std.num.max(level, severity(token))
+        }
+    }
+    Record {
+        source: source.clone(), line, level: level_name(level),
+        timestamp: if structured { first_text(data, ["timestamp", "time", "ts", "@timestamp"]) } else { "" },
+        message: if message.is_empty() { raw.clone() } else { move message },
+        raw: raw.clone(), structured,
+        malformed_json: raw.trim().starts_with("{") && !structured,
+    }
+}
+
+// Normalize digit runs only. Preserve words, punctuation and case to avoid
+// merging messages with different operations. Severity is a separate group key.
+priv fn pattern(message: str) -> str {
+    let out = std.bytes.Bytes.new()
+    let digits = false
+    for b in std.bytes.of_str(message) {
+        if b >= '0' && b <= '9' {
+            if !digits { out.push_str("<n>") }
+            digits = true
+        } else { out.push_byte(b); digits = false }
+    }
+    out.to_str() ?? ""
+}
+
+priv struct Predicate {
+    priv key: str = "",
+    priv op: str = "",
+    priv value: str = "",
+    priv numeric: Option<f64> = .None,
+}
+
+priv fn parse_predicate(expr: str) -> Predicate fails { Fault } {
+    if expr.is_empty() { return Predicate {} }
+    let operator = ""
+    let at = expr.len()
+    for op in [">=", "<=", "!=", "=", ">", "<"] {
+        if (try expr.find(op)).ok() is .Some(found) {
+            if found < at { at = found; operator = op.clone() }
+        }
+    }
+    if !operator.is_empty() {
+        let op = operator.clone()
+        let key = expr[0..at].trim()
+        let value = expr[(at + op.len())..expr.len()].trim()
+        if key.is_empty() || value.is_empty() { fail Fault { message: "predicate requires a field and value" } }
+        let text = if value.starts_with("\"") {
+            std.json.decode<str>(value) catch { std.json.Bad { .. } => fail Fault { message: "invalid quoted predicate value" } }
+        } else { value.clone() }
+        let numeric = (try std.num.parse_f64(text)).ok()
+        if op != "=" && op != "!=" && numeric.is_none() { fail Fault { message: "ordered comparisons require a numeric value" } }
+        return Predicate { key: move key, op: op.clone(), value: move text, numeric: move numeric }
+    }
+    fail Fault { message: "--where expects FIELD OP VALUE; operators: = != > >= < <=" }
+}
+
+priv fn accepts(record: Record, search: str, level: str, p: Predicate) -> bool {
+    if !lower(record.raw).contains(lower(search)) || severity(record.level) < severity(level) { return false }
+    if p.key.is_empty() { return true }
+    let data = std.json.decode_value_bytes(std.bytes.of_str(record.raw), 32) ?? .Null
+    let .Some(value) = field(data, p.key) else { return false }
+    if p.op == "=" { return value_text(value) == p.value }
+    if p.op == "!=" { return value_text(value) != p.value }
+    let .Number { value: number } = value else { return false }
+    let .Some(left) = (try std.num.parse_f64(number.text)).ok() else { return false }
+    let .Some(right) = p.numeric else { return false }
+    match p.op { ">" => left > right, ">=" => left >= right, "<" => left < right, "<=" => left <= right, _ => false }
+}
+
+// Make control bytes visible, including ESC, CR, bidi overrides and C1 controls.
+priv fn safe(text: str) -> str {
+    let out = ""
+    for c in text.chars() {
+        if c < 32 || (c >= 127 && c <= 159) || (c >= 8234 && c <= 8238) || (c >= 8294 && c <= 8297) {
+            out.push("?")
+        } else { out.push(std.text.from_scalar(c)) }
+    }
+    move out
+}

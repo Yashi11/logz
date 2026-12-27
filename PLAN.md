@@ -7,7 +7,7 @@ Build a local log investigation CLI in Blood. Turn noisy JSONL and plain-text lo
 1. **Foundation:** create a private GitHub repository, pin the Blood toolchain, add repeatable setup and checks.
 2. **Ingestion:** read files or stdin incrementally, preserve source and line numbers, parse JSON objects when valid, tolerate plain text and malformed JSON, enforce a maximum line size.
 3. **Investigation:** substring search, severity filters, numeric/string field predicates, summaries, and normalized message grouping. Deterministic results and explicit limits.
-4. **Terminal experience:** keyboard-driven record browser with search, severity cycling, group view, original-record detail, and help. Keep stdout suitable for pipelines in noninteractive mode.
+4. **Terminal experience:** command-driven record browser with search, severity selection, group view, original-record detail, and help. Commands are submitted with Return; leave terminal settings untouched. Keep stdout suitable for pipelines in noninteractive mode.
 5. **Quality and delivery:** fixtures, behavioral tests, CLI integration tests, CI, README with examples, and a runnable macOS binary.
 
 ## Interface
@@ -26,7 +26,7 @@ Options will be documented against the implemented behavior. Filters combine wit
 
 ## Design
 
-- Use Blood's standard JSON, CLI/OS, and terminal facilities where practical.
+- Use Blood's standard JSON, derived CLI parser, filesystem and stdio facilities. No third-party runtime dependencies.
 - Stream ingestion; bound retained records and individual line size. Report truncation explicitly.
 - Parse and filter independently from presentation so batch and terminal modes agree.
 - No external services or telemetry. Treat terminal control sequences in log content as data.
@@ -44,3 +44,7 @@ File rotation/follow mode, regex queries, compressed input, date arithmetic, mul
 - Filters, pattern counts, exit codes, and JSON output have integration coverage.
 - Terminal cleanup restores the session after normal exit and interruption.
 - Repository contains instructions sufficient to reproduce the build.
+
+## Delivery notes
+
+The first browser uses normal line-buffered terminal input and scrollback. A full-screen, single-key TUI is deferred; this avoids changing terminal modes in the initial release while retaining investigation commands. Unit tests cover core behavior and pseudo-TTY integration checks cover browsing and interruption. Group normalization deliberately handles digit runs only; representative originals remain available.

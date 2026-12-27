@@ -1,0 +1,86 @@
+namespace logs
+
+priv fn clipped(text: str, width: u64) -> str {
+    let clean = safe(text)
+    if clean.len() <= width { return clean }
+    "${clean[0..clean.floor_char_boundary(width)]}…"
+}
+
+priv fn render(report: Report, groups: bool, offset: u64, page: u64) -> str {
+    let out = "logs · ${report.lines} lines · ${report.matched} matched · ${report.records.len()} retained\n"
+    if report.oversized + report.invalid_utf8 + report.dropped > 0 {
+        out.push("ATTENTION: ${report.oversized} oversized lines, ${report.invalid_utf8} invalid UTF-8 lines skipped; ${report.dropped} matches not retained\n")
+    }
+    if report.malformed_json > 0 { out.push("${report.malformed_json} malformed JSON-looking lines treated as text\n") }
+    out.push("\n")
+    if groups {
+        out.push("COUNT  LEVEL    PATTERN (digit runs → <n>)\n")
+        for i in offset..std.num.min(report.groups.len(), offset + page) {
+            let g = report.groups[i]
+            out.push("${g.count}  ${g.level}  ${clipped(g.pattern, 140)}  [example ${g.first_record + 1}]\n")
+        }
+    } else {
+        for i in offset..std.num.min(report.records.len(), offset + page) {
+            let r = report.records[i]
+            out.push("${i + 1}  ${r.level}  ${safe(r.source)}:${r.line}  ${clipped(r.message, 160)}\n")
+        }
+    }
+    let total = if groups { report.groups.len() } else { report.records.len() }
+    if total > offset + page { out.push("… ${total - offset - page} more (use --interactive or --json)\n") }
+    move out
+}
+
+// A canonical-mode browser deliberately leaves terminal settings untouched.
+// Commands are line-buffered; Ctrl-C and Ctrl-D retain normal shell behavior.
+priv fn browse(report: Report) needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let offset: u64 = 0
+    let groups = false
+    let input = std.bytes.Bytes.new()
+    let search = ""
+    let level = ""
+    let visible = report.clone()
+    loop {
+        std.sys.Stdio.write_out("\n${render(visible, groups, offset, 15)}\n[n]ext [p]revious [g]roups [r]ecords [o NUMBER] original [/TEXT] search [l LEVEL] severity [q]uit\nlogs> ")?
+        input.clear()
+        if std.sys.Stdio.read_in_max(mut input, 4096)? == 0 { break }
+        let command = (input.to_str() ?? "").trim()
+        match command {
+            "q" | "quit" => break,
+            "n" | "j" => {
+                let total = if groups { visible.groups.len() } else { visible.records.len() }
+                if offset + 15 < total { offset += 15 }
+            },
+            "p" | "k" => { offset = if offset >= 15 { offset - 15 } else { 0 } },
+            "g" => { groups = true; offset = 0 },
+            "r" => { groups = false; offset = 0 },
+            _ => {
+                if command.starts_with("o ") {
+                    let number = std.num.parse_u64(command[2..command.len()].trim()) ?? 0
+                    if number > 0 && number <= visible.records.len() {
+                        let r = visible.records[number - 1]
+                        std.sys.Stdio.write_out("\n${safe(r.source)}:${r.line}\n${safe(r.raw)}\n")?
+                    } else { std.sys.Stdio.write_out("Record number out of range.\n")? }
+                } else if command.starts_with("/") || command.starts_with("l ") {
+                    if command.starts_with("/") { search = command[1..command.len()].clone() }
+                    else {
+                        let requested = command[2..command.len()].trim()
+                        if requested == "all" { level = "" }
+                        else if severity(requested) > 0 { level = requested.clone() }
+                        else { std.sys.Stdio.write_out("Use l trace/debug/info/warn/error/fatal/all.\n")? }
+                    }
+                    visible = Report {
+                        lines: report.lines, blank: report.blank, oversized: report.oversized,
+                        invalid_utf8: report.invalid_utf8, malformed_json: report.malformed_json,
+                        dropped: report.dropped,
+                    }
+                    for r in report.records {
+                        if accepts(r, search, level, Predicate {}) { visible.records.push(r.clone()) }
+                    }
+                    visible.matched = visible.records.len()
+                    build_groups(mut visible)
+                    offset = 0
+                } else { std.sys.Stdio.write_out("Enter a command, then press Return. / clears search; l all clears severity.\n")? }
+            },
+        }
+    }
+}
