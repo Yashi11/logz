@@ -55,6 +55,14 @@ Limits and interpretation:
 - Exit status: **0** at least one retained match, **1** no retained matches, **2** usage or I/O error. Skipped/truncated input is reported in counters and the human report; it does not change the exit status.
 - Deferred: follow/rotation, compression, regex, timestamp sorting, before/after comparison, persistent indexing, and single-key full-screen navigation.
 
-See [PLAN.md](PLAN.md) for the implementation plan and [TODO.md](TODO.md) for progress.
+## Benchmarks
 
-Reproducible performance comparisons, correctness checks, and raw timing/RSS samples are documented in [benchmarks/](benchmarks/README.md). See the [recorded results](benchmarks/RESULTS.md) for full-report and narrower search/filter comparisons.
+Median of five warm-cache runs over 1 million JSONL records (137.7 MiB). Each implementation scans the entire file, retains the first 10,000 matches, and generates an equivalent grouped JSON report. Outputs were verified to match.
+
+| Workload | logs | Python recipe | jq recipe |
+| --- | ---: | ---: | ---: |
+| Scan and group | **0.517 s** | 1.095 s | 9.515 s |
+| Search and group | **0.541 s** | 1.256 s | 8.630 s |
+| Numeric filter and group | **0.680 s** | 1.126 s | 6.359 s |
+
+Results compare these specific workloads and recipes; they are not general language or tool rankings.
