@@ -4,3 +4,5 @@
 .toolchain/
 build/
 *.log
+__pycache__/
+*.pyc

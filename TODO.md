@@ -14,6 +14,7 @@
 
 ## Next release
 
+- [x] Add reproducible benchmarks against jq, Python and ripgrep; verify results before timing and publish raw samples, throughput, and peak RSS.
 - [ ] Full-screen, single-key TUI using Blood's terminal library.
 - [ ] Follow live files and handle rotation.
 - [ ] Add timestamp ranges, compressed input, and before/after comparison.

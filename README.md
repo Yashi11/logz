@@ -56,3 +56,5 @@ Limits and interpretation:
 - Deferred: follow/rotation, compression, regex, timestamp sorting, before/after comparison, persistent indexing, and single-key full-screen navigation.
 
 See [PLAN.md](PLAN.md) for the implementation plan and [TODO.md](TODO.md) for progress.
+
+Reproducible performance comparisons, correctness checks, and raw timing/RSS samples are documented in [benchmarks/](benchmarks/README.md). See the [recorded results](benchmarks/RESULTS.md) for full-report and narrower search/filter comparisons.

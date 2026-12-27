@@ -1,0 +1,2832 @@
+{
+  "started_utc": "2026-12-27T08:43:58.045131+00:00",
+  "platform": "macOS-26.7.3-arm64-arm-64bit-Mach-O",
+  "architecture": "arm64",
+  "python": "3.13.2",
+  "jq": "jq-1.7.1-apple",
+  "rg": "ripgrep 16.0.0 (rev 669cb4c755)",
+  "logs": "logs 0.1.0",
+  "binary_sha256": "25f38f9c614b528142c250c96f827fd3bb458e26201c632ef5e2c5807ff613e3",
+  "git_commit": "76c384b3911328620b5daf4ac31d380158d0809b",
+  "runs": 5,
+  "warmups": 1,
+  "retained_limit": 10000,
+  "methodology": "Single-process sequential trials, warmed filesystem cache, output to /dev/null. Exact full JSON report equality checked before timing. Trial order shuffled with seed 271828. End-to-end process startup included. RSS from per-child wait4.",
+  "datasets": [
+    {
+      "rows": 10000,
+      "bytes": 1423395,
+      "sha256": "9832039d675537ef13eda96582525fc344197d3f1fc144dc98d2b570a6cddd2d",
+      "path": "/Users/yashashvis/Documents/Codex/2026-12-27/r/work/benchmark-data/10000.jsonl",
+      "unique": false,
+      "name": "10000"
+    },
+    {
+      "rows": 100000,
+      "bytes": 14342595,
+      "sha256": "b684a3bb1418b55c747e591fb9046aa38498de225e5bcfc44606c6836c11c9b3",
+      "path": "/Users/yashashvis/Documents/Codex/2026-12-27/r/work/benchmark-data/100000.jsonl",
+      "unique": false,
+      "name": "100000"
+    },
+    {
+      "rows": 1000000,
+      "bytes": 144434595,
+      "sha256": "1a6925e365fe36e262739d42c14013d27fa8d4276c40fc1783a0efee365ac50c",
+      "path": "/Users/yashashvis/Documents/Codex/2026-12-27/r/work/benchmark-data/1000000.jsonl",
+      "unique": false,
+      "name": "1000000"
+    },
+    {
+      "rows": 100000,
+      "bytes": 15042595,
+      "sha256": "28c788ecd16edc14e11f0f0d809df5e6673923e30331e0e56ff76b7e6e4c34e8",
+      "path": "/Users/yashashvis/Documents/Codex/2026-12-27/r/work/benchmark-data/100000-unique.jsonl",
+      "unique": true,
+      "name": "100000-unique"
+    }
+  ],
+  "cases": [
+    {
+      "dataset": "10000",
+      "mode": "all",
+      "tool": "logs",
+      "command": [
+        "/Users/yashashvis/Documents/Codex/2026-12-27/r/outputs/logs/build/logs",
+        "/Users/yashashvis/Documents/Codex/2026-12-27/r/work/benchmark-data/10000.jsonl",
+        "--limit",
+        "10000",
+        "--json"
+      ],
+      "verification": {
+        "lines": 10000,
+        "matched": 10000,
+        "retained": 10000,
+        "groups": 8,
+        "dropped": 0,
+        "exact_report_equality": true
+      },
+      "samples": [
+        {
+          "seconds": 0.01864908402785659,
+          "peak_rss_mib": 16.234375,
+          "user_seconds": 0.012586,
+          "system_seconds": 0.0022199999999999998,
+          "trial": 0,
+          "order": 1
+        },
+        {
+          "seconds": 0.01798658398911357,
+          "peak_rss_mib": 16.234375,
+          "user_seconds": 0.01202,
+          "system_seconds": 0.002055,
+          "trial": 1,
+          "order": 2
+        },
+        {
+          "seconds": 0.017778625013306737,
+          "peak_rss_mib": 16.234375,
+          "user_seconds": 0.012001999999999999,
+          "system_seconds": 0.0019879999999999997,
+          "trial": 2,
+          "order": 2
+        },
+        {
+          "seconds": 0.01790020801126957,
+          "peak_rss_mib": 16.234375,
+          "user_seconds": 0.011868,
+          "system_seconds": 0.002064,
+          "trial": 3,
+          "order": 2
+        },
+        {
+          "seconds": 0.02122629201039672,
+          "peak_rss_mib": 16.234375,
+          "user_seconds": 0.012487999999999999,
+          "system_seconds": 0.002228,
+          "trial": 4,
+          "order": 2
+        }
+      ],
+      "median_seconds": 0.01798658398911357,
+      "min_seconds": 0.017778625013306737,
+      "max_seconds": 0.02122629201039672,
+      "stdev_seconds": 0.0014475818145554618,
+      "throughput_mib_s": 75.47043142948532,
+      "median_peak_rss_mib": 16.234375
+    },
+    {
+      "dataset": "10000",
+      "mode": "all",
+      "tool": "python",
+      "command": [
+        "/opt/homebrew/opt/python@3.13/bin/python3.13",
+        "/Users/yashashvis/Documents/Codex/2026-12-27/r/outputs/logs/benchmarks/reference.py",
+        "/Users/yashashvis/Documents/Codex/2026-12-27/r/work/benchmark-data/10000.jsonl",
+        "all",
+        "10000"
+      ],
+      "verification": {
+        "lines": 10000,
+        "matched": 10000,
+        "retained": 10000,
+        "groups": 8,
+        "dropped": 0,
+        "exact_report_equality": true
+      },
+      "samples": [
+        {
+          "seconds": 0.09042645897716284,
+          "peak_rss_mib": 21.390625,
+          "user_seconds": 0.07324499999999999,
+          "system_seconds": 0.006934,
+          "trial": 0,
+          "order": 0
+        },
+        {
+          "seconds": 0.07971079199342057,
+          "peak_rss_mib": 21.296875,
+          "user_seconds": 0.06736299999999999,
+          "system_seconds": 0.005781,
+          "trial": 1,
+          "order": 1
+        },
+        {
+          "seconds": 0.08093895899946801,
+          "peak_rss_mib": 21.296875,
+          "user_seconds": 0.06928,
+          "system_seconds": 0.005794,
+          "trial": 2,
+          "order": 0
+        },
+        {
+          "seconds": 0.07969100002082996,
+          "peak_rss_mib": 21.3125,
+          "user_seconds": 0.06768199999999999,
+          "system_seconds": 0.005704,
+          "trial": 3,
+          "order": 0
+        },
+        {
+          "seconds": 0.07973262501764111,
+          "peak_rss_mib": 21.28125,
+          "user_seconds": 0.06758,
+          "system_seconds": 0.005595999999999999,
+          "trial": 4,
+          "order": 0
+        }
+      ],
+      "median_seconds": 0.07973262501764111,
+      "min_seconds": 0.07969100002082996,
+      "max_seconds": 0.09042645897716284,
+      "stdev_seconds": 0.004684922502114916,
+      "throughput_mib_s": 17.025091714975304,
+      "median_peak_rss_mib": 21.296875
+    },
+    {
+      "dataset": "10000",
+      "mode": "all",
+      "tool": "jq",
+      "command": [
+        "/usr/bin/jq",
+        "-Rnc",
+        "--arg",
+        "mode",
+        "all",
+        "--arg",
+        "source",
+        "/Users/yashashvis/Documents/Codex/2026-12-27/r/work/benchmark-data/10000.jsonl",
+        "--argjson",
+        "limit",
+        "10000",
+        "-f",
+        "/Users/yashashvis/Documents/Codex/2026-12-27/r/outputs/logs/benchmarks/report.jq",
+        "/Users/yashashvis/Documents/Codex/2026-12-27/r/work/benchmark-data/10000.jsonl"
+      ],
+      "verification": {
+        "lines": 10000,
+        "matched": 10000,
+        "retained": 10000,
+        "groups": 8,
+        "dropped": 0,
+        "exact_report_equality": true
+      },
+      "samples": [
+        {
+          "seconds": 0.5775930410018191,
+          "peak_rss_mib": 24.578125,
+          "user_seconds": 0.567314,
+          "system_seconds": 0.006019999999999999,
+          "trial": 0,
+          "order": 2
+        },
+        {
+          "seconds": 0.5490838339901529,
+          "peak_rss_mib": 24.234375,
+          "user_seconds": 0.540337,
+          "system_seconds": 0.004719999999999999,
+          "trial": 1,
+          "order": 0
+        },
+        {
+          "seconds": 0.5450955829874147,
+          "peak_rss_mib": 24.234375,
+          "user_seconds": 0.5350509999999999,
+          "system_seconds": 0.006274,
+          "trial": 2,
+          "order": 1
+        },
+        {
+          "seconds": 0.5463210419984534,
+          "peak_rss_mib": 24.234375,
+          "user_seconds": 0.536146,
+          "system_seconds": 0.006071,
+          "trial": 3,
+          "order": 1
+        },
+        {
+          "seconds": 0.5476824170036707,
+          "peak_rss_mib": 24.234375,
+          "user_seconds": 0.538131,
+          "system_seconds": 0.006017,
+          "trial": 4,
+          "order": 1
+        }
+      ],
+      "median_seconds": 0.5476824170036707,
+      "min_seconds": 0.5450955829874147,
+      "max_seconds": 0.5775930410018191,
+      "stdev_seconds": 0.0137422577268031,
+      "throughput_mib_s": 2.4785445204314023,
+      "median_peak_rss_mib": 24.234375
+    },
+    {
+      "dataset": "10000",
+      "mode": "search",
+      "tool": "logs",
+      "command": [
+        "/Users/yashashvis/Documents/Codex/2026-12-27/r/outputs/logs/build/logs",
+        "/Users/yashashvis/Documents/Codex/2026-12-27/r/work/benchmark-data/10000.jsonl",
+        "--limit",
+        "10000",
+        "--json",
+        "--search",
+        "timeout"
+      ],
+      "verification": {
+        "lines": 10000,
+        "matched": 1250,
+        "retained": 1250,
+        "groups": 1,
+        "dropped": 0,
+        "exact_report_equality": true
+      },
+      "samples": [
+        {
+          "seconds": 0.011296500015305355,
+          "peak_rss_mib": 3.875,
+          "user_seconds": 0.006431,
+          "system_seconds": 0.0013239999999999999,
+          "trial": 0,
+          "order": 1
+        },
+        {
+          "seconds": 0.011876000004122034,
+          "peak_rss_mib": 3.875,
+          "user_seconds": 0.006434,
+          "system_seconds": 0.001418,
+          "trial": 1,
+          "order": 0
+        },
+        {
+          "seconds": 0.010781999997561797,
+          "peak_rss_mib": 3.875,
+          "user_seconds": 0.0065379999999999995,
+          "system_seconds": 0.0012879999999999999,
+          "trial": 2,
+          "order": 2
+        },
+        {
+          "seconds": 0.011277624987997115,
+          "peak_rss_mib": 3.875,
+          "user_seconds": 0.006411999999999999,
+          "system_seconds": 0.0014479999999999999,
+          "trial": 3,
+          "order": 1
+        },
+        {
+          "seconds": 0.01147108298027888,
+          "peak_rss_mib": 3.875,
+          "user_seconds": 0.006436,
+          "system_seconds": 0.001385,
+          "trial": 4,
+          "order": 1
+        }
+      ],
+      "median_seconds": 0.011296500015305355,
+      "min_seconds": 0.010781999997561797,
+      "max_seconds": 0.011876000004122034,
+      "stdev_seconds": 0.0003942155461849359,
+      "throughput_mib_s": 120.16600290018066,
+      "median_peak_rss_mib": 3.875
+    },
+    {
+      "dataset": "10000",
+      "mode": "search",
+      "tool": "python",
+      "command": [
+        "/opt/homebrew/opt/python@3.13/bin/python3.13",
+        "/Users/yashashvis/Documents/Codex/2026-12-27/r/outputs/logs/benchmarks/reference.py",
+        "/Users/yashashvis/Documents/Codex/2026-12-27/r/work/benchmark-data/10000.jsonl",
+        "search",
+        "10000"
+      ],
+      "verification": {
+        "lines": 10000,
+        "matched": 1250,
+        "retained": 1250,
+        "groups": 1,
+        "dropped": 0,
+        "exact_report_equality": true
+      },
+      "samples": [
+        {
+          "seconds": 0.041161959001328796,
+          "peak_rss_mib": 15.28125,
+          "user_seconds": 0.029234999999999997,
+          "system_seconds": 0.005136,
+          "trial": 0,
+          "order": 0
+        },
+        {
+          "seconds": 0.040914875018643215,
+          "peak_rss_mib": 15.234375,
+          "user_seconds": 0.029213,
+          "system_seconds": 0.004926,
+          "trial": 1,
+          "order": 2
+        },
+        {
+          "seconds": 0.04012495797360316,
+          "peak_rss_mib": 15.4375,
+          "user_seconds": 0.029273999999999998,
+          "system_seconds": 0.004866,
+          "trial": 2,
+          "order": 1
+        },
+        {
+          "seconds": 0.03965566601254977,
+          "peak_rss_mib": 15.328125,
+          "user_seconds": 0.028976,
+          "system_seconds": 0.004928999999999999,
+          "trial": 3,
+          "order": 2
+        },
+        {
+          "seconds": 0.040619209001306444,
+          "peak_rss_mib": 15.265625,
+          "user_seconds": 0.029157,
+          "system_seconds": 0.005094,
+          "trial": 4,
+          "order": 2
+        }
+      ],
+      "median_seconds": 0.040619209001306444,
+      "min_seconds": 0.03965566601254977,
+      "max_seconds": 0.041161959001328796,
+      "stdev_seconds": 0.0006078588044821578,
+      "throughput_mib_s": 33.41904697251525,
+      "median_peak_rss_mib": 15.28125
+    },
+    {
+      "dataset": "10000",
+      "mode": "search",
+      "tool": "jq",
+      "command": [
+        "/usr/bin/jq",
+        "-Rnc",
+        "--arg",
+        "mode",
+        "search",
+        "--arg",
+        "source",
+        "/Users/yashashvis/Documents/Codex/2026-12-27/r/work/benchmark-data/10000.jsonl",
+        "--argjson",
+        "limit",
+        "10000",
+        "-f",
+        "/Users/yashashvis/Documents/Codex/2026-12-27/r/outputs/logs/benchmarks/report.jq",
+        "/Users/yashashvis/Documents/Codex/2026-12-27/r/work/benchmark-data/10000.jsonl"
+      ],
+      "verification": {
+        "lines": 10000,
+        "matched": 1250,
+        "retained": 1250,
+        "groups": 1,
+        "dropped": 0,
+        "exact_report_equality": true
+      },
+      "samples": [
+        {
+          "seconds": 0.12112429199623875,
+          "peak_rss_mib": 5.8125,
+          "user_seconds": 0.115309,
+          "system_seconds": 0.00217,
+          "trial": 0,
+          "order": 2
+        },
+        {
+          "seconds": 0.12070970798959024,
+          "peak_rss_mib": 5.8125,
+          "user_seconds": 0.115672,
+          "system_seconds": 0.0018219999999999998,
+          "trial": 1,
+          "order": 1
+        },
+        {
+          "seconds": 0.12300162497558631,
+          "peak_rss_mib": 5.8125,
+          "user_seconds": 0.11731799999999999,
+          "system_seconds": 0.001591,
+          "trial": 2,
+          "order": 0
+        },
+        {
+          "seconds": 0.12278500001411885,
+          "peak_rss_mib": 5.8125,
+          "user_seconds": 0.117627,
+          "system_seconds": 0.0014759999999999999,
+          "trial": 3,
+          "order": 0
+        },
+        {
+          "seconds": 0.13248379199649207,
+          "peak_rss_mib": 5.875,
+          "user_seconds": 0.122387,
+          "system_seconds": 0.004108,
+          "trial": 4,
+          "order": 0
+        }
+      ],
+      "median_seconds": 0.12278500001411885,
+      "min_seconds": 0.12070970798959024,
+      "max_seconds": 0.13248379199649207,
+      "stdev_seconds": 0.004835836063977472,
+      "throughput_mib_s": 11.055546308140103,
+      "median_peak_rss_mib": 5.8125
+    },
+    {
+      "dataset": "10000",
+      "mode": "where",
+      "tool": "logs",
+      "command": [
+        "/Users/yashashvis/Documents/Codex/2026-12-27/r/outputs/logs/build/logs",
+        "/Users/yashashvis/Documents/Codex/2026-12-27/r/work/benchmark-data/10000.jsonl",
+        "--limit",
+        "10000",
+        "--json",
+        "--where",
+        "status >= 500"
+      ],
+      "verification": {
+        "lines": 10000,
+        "matched": 2500,
+        "retained": 2500,
+        "groups": 2,
+        "dropped": 0,
+        "exact_report_equality": true
+      },
+      "samples": [
+        {
+          "seconds": 0.012154750002082437,
+          "peak_rss_mib": 5.59375,
+          "user_seconds": 0.008662,
+          "system_seconds": 0.001429,
+          "trial": 0,
+          "order": 0
+        },
+        {
+          "seconds": 0.013609167013783008,
+          "peak_rss_mib": 5.59375,
+          "user_seconds": 0.008988,
+          "system_seconds": 0.001548,
+          "trial": 1,
+          "order": 0
+        },
+        {
+          "seconds": 0.014060374989639968,
+          "peak_rss_mib": 5.59375,
+          "user_seconds": 0.008969,
+          "system_seconds": 0.0014919999999999998,
+          "trial": 2,
+          "order": 2
+        },
+        {
+          "seconds": 0.01348700001835823,
+          "peak_rss_mib": 5.5625,
+          "user_seconds": 0.008845,
+          "system_seconds": 0.001432,
+          "trial": 3,
+          "order": 1
+        },
+        {
+          "seconds": 0.014222583005903289,
+          "peak_rss_mib": 5.59375,
+          "user_seconds": 0.008919999999999999,
+          "system_seconds": 0.001679,
+          "trial": 4,
+          "order": 1
+        }
+      ],
+      "median_seconds": 0.013609167013783008,
+      "min_seconds": 0.012154750002082437,
+      "max_seconds": 0.014222583005903289,
+      "stdev_seconds": 0.0008151228157805534,
+      "throughput_mib_s": 99.74565322229341,
+      "median_peak_rss_mib": 5.59375
+    },
+    {
+      "dataset": "10000",
+      "mode": "where",
+      "tool": "python",
+      "command": [
+        "/opt/homebrew/opt/python@3.13/bin/python3.13",
+        "/Users/yashashvis/Documents/Codex/2026-12-27/r/outputs/logs/benchmarks/reference.py",
+        "/Users/yashashvis/Documents/Codex/2026-12-27/r/work/benchmark-data/10000.jsonl",
+        "where",
+        "10000"
+      ],
+      "verification": {
+        "lines": 10000,
+        "matched": 2500,
+        "retained": 2500,
+        "groups": 2,
+        "dropped": 0,
+        "exact_report_equality": true
+      },
+      "samples": [
+        {
+          "seconds": 0.045251207979163155,
+          "peak_rss_mib": 16.15625,
+          "user_seconds": 0.033616,
+          "system_seconds": 0.005503,
+          "trial": 0,
+          "order": 2
+        },
+        {
+          "seconds": 0.04580274998443201,
+          "peak_rss_mib": 16.15625,
+          "user_seconds": 0.033999,
+          "system_seconds": 0.0053549999999999995,
+          "trial": 1,
+          "order": 2
+        },
+        {
+          "seconds": 0.04504716699011624,
+          "peak_rss_mib": 16.265625,
+          "user_seconds": 0.034323,
+          "system_seconds": 0.0052759999999999994,
+          "trial": 2,
+          "order": 0
+        },
+        {
+          "seconds": 0.045577416982268915,
+          "peak_rss_mib": 16.296875,
+          "user_seconds": 0.034249,
+          "system_seconds": 0.004889,
+          "trial": 3,
+          "order": 0
+        },
+        {
+          "seconds": 0.04561379199731164,
+          "peak_rss_mib": 16.375,
+          "user_seconds": 0.034491,
+          "system_seconds": 0.005227,
+          "trial": 4,
+          "order": 2
+        }
+      ],
+      "median_seconds": 0.045577416982268915,
+      "min_seconds": 0.04504716699011624,
+      "max_seconds": 0.04580274998443201,
+      "stdev_seconds": 0.00030369792816606865,
+      "throughput_mib_s": 29.783505592894134,
+      "median_peak_rss_mib": 16.265625
+    },
+    {
+      "dataset": "10000",
+      "mode": "where",
+      "tool": "jq",
+      "command": [
+        "/usr/bin/jq",
+        "-Rnc",
+        "--arg",
+        "mode",
+        "where",
+        "--arg",
+        "source",
+        "/Users/yashashvis/Documents/Codex/2026-12-27/r/work/benchmark-data/10000.jsonl",
+        "--argjson",
+        "limit",
+        "10000",
+        "-f",
+        "/Users/yashashvis/Documents/Codex/2026-12-27/r/outputs/logs/benchmarks/report.jq",
+        "/Users/yashashvis/Documents/Codex/2026-12-27/r/work/benchmark-data/10000.jsonl"
+      ],
+      "verification": {
+        "lines": 10000,
+        "matched": 2500,
+        "retained": 2500,
+        "groups": 2,
+        "dropped": 0,
+        "exact_report_equality": true
+      },
+      "samples": [
+        {
+          "seconds": 0.149746207986027,
+          "peak_rss_mib": 8.609375,
+          "user_seconds": 0.145238,
+          "system_seconds": 0.002343,
+          "trial": 0,
+          "order": 1
+        },
+        {
+          "seconds": 0.145708583004307,
+          "peak_rss_mib": 8.609375,
+          "user_seconds": 0.13964,
+          "system_seconds": 0.002359,
+          "trial": 1,
+          "order": 1
+        },
+        {
+          "seconds": 0.1466213749954477,
+          "peak_rss_mib": 8.609375,
+          "user_seconds": 0.14049999999999999,
+          "system_seconds": 0.002205,
+          "trial": 2,
+          "order": 1
+        },
+        {
+          "seconds": 0.14601787499850616,
+          "peak_rss_mib": 8.609375,
+          "user_seconds": 0.140342,
+          "system_seconds": 0.0016899999999999999,
+          "trial": 3,
+          "order": 2
+        },
+        {
+          "seconds": 0.14504637499339879,
+          "peak_rss_mib": 8.609375,
+          "user_seconds": 0.139428,
+          "system_seconds": 0.001774,
+          "trial": 4,
+          "order": 0
+        }
+      ],
+      "median_seconds": 0.14601787499850616,
+      "min_seconds": 0.14504637499339879,
+      "max_seconds": 0.149746207986027,
+      "stdev_seconds": 0.0018331927538534848,
+      "throughput_mib_s": 9.296500538820755,
+      "median_peak_rss_mib": 8.609375
+    },
+    {
+      "dataset": "10000",
+      "mode": "raw-search-only",
+      "tool": "rg",
+      "command": [
+        "/Applications/ChatGPT.app/Contents/Resources/codex-cli/codex-path/rg",
+        "--no-config",
+        "-i",
+        "-F",
+        "-c",
+        "timeout",
+        "/Users/yashashvis/Documents/Codex/2026-12-27/r/work/benchmark-data/10000.jsonl"
+      ],
+      "samples": [
+        {
+          "seconds": 0.005380957998568192,
+          "peak_rss_mib": 4.046875,
+          "user_seconds": 0.0017369999999999998,
+          "system_seconds": 0.001052
+        },
+        {
+          "seconds": 0.004921042011119425,
+          "peak_rss_mib": 4.078125,
+          "user_seconds": 0.0016849999999999999,
+          "system_seconds": 0.00106
+        },
+        {
+          "seconds": 0.005361582996556535,
+          "peak_rss_mib": 4.0625,
+          "user_seconds": 0.00179,
+          "system_seconds": 0.001151
+        },
+        {
+          "seconds": 0.005695957981515676,
+          "peak_rss_mib": 4.109375,
+          "user_seconds": 0.0018789999999999998,
+          "system_seconds": 0.001276
+        },
+        {
+          "seconds": 0.005328125000232831,
+          "peak_rss_mib": 4.015625,
+          "user_seconds": 0.0017959999999999999,
+          "system_seconds": 0.0012649999999999998
+        }
+      ],
+      "median_seconds": 0.005361582996556535,
+      "min_seconds": 0.004921042011119425,
+      "max_seconds": 0.005695957981515676,
+      "stdev_seconds": 0.00027590118452431125,
+      "throughput_mib_s": 253.18180367120993,
+      "median_peak_rss_mib": 4.0625
+    },
+    {
+      "dataset": "100000",
+      "mode": "all",
+      "tool": "logs",
+      "command": [
+        "/Users/yashashvis/Documents/Codex/2026-12-27/r/outputs/logs/build/logs",
+        "/Users/yashashvis/Documents/Codex/2026-12-27/r/work/benchmark-data/100000.jsonl",
+        "--limit",
+        "10000",
+        "--json"
+      ],
+      "verification": {
+        "lines": 100000,
+        "matched": 100000,
+        "retained": 10000,
+        "groups": 8,
+        "dropped": 90000,
+        "exact_report_equality": true
+      },
+      "samples": [
+        {
+          "seconds": 0.063379833009094,
+          "peak_rss_mib": 16.234375,
+          "user_seconds": 0.055050999999999996,
+          "system_seconds": 0.004353,
+          "trial": 0,
+          "order": 1
+        },
+        {
+          "seconds": 0.061914041987620294,
+          "peak_rss_mib": 16.234375,
+          "user_seconds": 0.053918,
+          "system_seconds": 0.004135,
+          "trial": 1,
+          "order": 2
+        },
+        {
+          "seconds": 0.06181283399928361,
+          "peak_rss_mib": 16.234375,
+          "user_seconds": 0.05316,
+          "system_seconds": 0.004585,
+          "trial": 2,
+          "order": 1
+        },
+        {
+          "seconds": 0.062314750015502796,
+          "peak_rss_mib": 16.234375,
+          "user_seconds": 0.054301999999999996,
+          "system_seconds": 0.004108,
+          "trial": 3,
+          "order": 2
+        },
+        {
+          "seconds": 0.066556000005221,
+          "peak_rss_mib": 16.234375,
+          "user_seconds": 0.057566,
+          "system_seconds": 0.004598,
+          "trial": 4,
+          "order": 1
+        }
+      ],
+      "median_seconds": 0.062314750015502796,
+      "min_seconds": 0.06181283399928361,
+      "max_seconds": 0.066556000005221,
+      "stdev_seconds": 0.0019784185215227495,
+      "throughput_mib_s": 219.5012333149666,
+      "median_peak_rss_mib": 16.234375
+    },
+    {
+      "dataset": "100000",
+      "mode": "all",
+      "tool": "python",
+      "command": [
+        "/opt/homebrew/opt/python@3.13/bin/python3.13",
+        "/Users/yashashvis/Documents/Codex/2026-12-27/r/outputs/logs/benchmarks/reference.py",
+        "/Users/yashashvis/Documents/Codex/2026-12-27/r/work/benchmark-data/100000.jsonl",
+        "all",
+        "10000"
+      ],
+      "verification": {
+        "lines": 100000,
+        "matched": 100000,
+        "retained": 10000,
+        "groups": 8,
+        "dropped": 90000,
+        "exact_report_equality": true
+      },
+      "samples": [
+        {
+          "seconds": 0.17622670900891535,
+          "peak_rss_mib": 21.359375,
+          "user_seconds": 0.161345,
+          "system_seconds": 0.008948,
+          "trial": 0,
+          "order": 2
+        },
+        {
+          "seconds": 0.17390279099345207,
+          "peak_rss_mib": 21.359375,
+          "user_seconds": 0.160734,
+          "system_seconds": 0.00817,
+          "trial": 1,
+          "order": 1
+        },
+        {
+          "seconds": 0.17310654200264253,
+          "peak_rss_mib": 21.28125,
+          "user_seconds": 0.15931199999999998,
+          "system_seconds": 0.007892,
+          "trial": 2,
+          "order": 2
+        },
+        {
+          "seconds": 0.1763122919946909,
+          "peak_rss_mib": 21.375,
+          "user_seconds": 0.1614,
+          "system_seconds": 0.008503,
+          "trial": 3,
+          "order": 0
+        },
+        {
+          "seconds": 0.17970970799797215,
+          "peak_rss_mib": 21.359375,
+          "user_seconds": 0.16541,
+          "system_seconds": 0.008316,
+          "trial": 4,
+          "order": 2
+        }
+      ],
+      "median_seconds": 0.17622670900891535,
+      "min_seconds": 0.17310654200264253,
+      "max_seconds": 0.17970970799797215,
+      "stdev_seconds": 0.002577360139710017,
+      "throughput_mib_s": 77.61686386270038,
+      "median_peak_rss_mib": 21.359375
+    },
+    {
+      "dataset": "100000",
+      "mode": "all",
+      "tool": "jq",
+      "command": [
+        "/usr/bin/jq",
+        "-Rnc",
+        "--arg",
+        "mode",
+        "all",
+        "--arg",
+        "source",
+        "/Users/yashashvis/Documents/Codex/2026-12-27/r/work/benchmark-data/100000.jsonl",
+        "--argjson",
+        "limit",
+        "10000",
+        "-f",
+        "/Users/yashashvis/Documents/Codex/2026-12-27/r/outputs/logs/benchmarks/report.jq",
+        "/Users/yashashvis/Documents/Codex/2026-12-27/r/work/benchmark-data/100000.jsonl"
+      ],
+      "verification": {
+        "lines": 100000,
+        "matched": 100000,
+        "retained": 10000,
+        "groups": 8,
+        "dropped": 90000,
+        "exact_report_equality": true
+      },
+      "samples": [
+        {
+          "seconds": 1.3829312909801956,
+          "peak_rss_mib": 24.65625,
+          "user_seconds": 1.359099,
+          "system_seconds": 0.016857,
+          "trial": 0,
+          "order": 0
+        },
+        {
+          "seconds": 1.3967091249942314,
+          "peak_rss_mib": 24.65625,
+          "user_seconds": 1.3789879999999999,
+          "system_seconds": 0.013042,
+          "trial": 1,
+          "order": 0
+        },
+        {
+          "seconds": 1.379848333017435,
+          "peak_rss_mib": 24.28125,
+          "user_seconds": 1.358268,
+          "system_seconds": 0.015687,
+          "trial": 2,
+          "order": 0
+        },
+        {
+          "seconds": 1.39235695800744,
+          "peak_rss_mib": 24.5625,
+          "user_seconds": 1.37384,
+          "system_seconds": 0.013082,
+          "trial": 3,
+          "order": 1
+        },
+        {
+          "seconds": 1.3861711249919608,
+          "peak_rss_mib": 24.296875,
+          "user_seconds": 1.36531,
+          "system_seconds": 0.014185999999999999,
+          "trial": 4,
+          "order": 0
+        }
+      ],
+      "median_seconds": 1.3861711249919608,
+      "min_seconds": 1.379848333017435,
+      "max_seconds": 1.3967091249942314,
+      "stdev_seconds": 0.00688352416445754,
+      "throughput_mib_s": 9.867587223183593,
+      "median_peak_rss_mib": 24.5625
+    },
+    {
+      "dataset": "100000",
+      "mode": "search",
+      "tool": "logs",
+      "command": [
+        "/Users/yashashvis/Documents/Codex/2026-12-27/r/outputs/logs/build/logs",
+        "/Users/yashashvis/Documents/Codex/2026-12-27/r/work/benchmark-data/100000.jsonl",
+        "--limit",
+        "10000",
+        "--json",
+        "--search",
+        "timeout"
+      ],
+      "verification": {
+        "lines": 100000,
+        "matched": 12500,
+        "retained": 10000,
+        "groups": 1,
+        "dropped": 2500,
+        "exact_report_equality": true
+      },
+      "samples": [
+        {
+          "seconds": 0.06607458301004954,
+          "peak_rss_mib": 16.25,
+          "user_seconds": 0.057864,
+          "system_seconds": 0.004228,
+          "trial": 0,
+          "order": 0
+        },
+        {
+          "seconds": 0.0658676250022836,
+          "peak_rss_mib": 16.25,
+          "user_seconds": 0.057881999999999996,
+          "system_seconds": 0.004020999999999999,
+          "trial": 1,
+          "order": 1
+        },
+        {
+          "seconds": 0.06391404100577347,
+          "peak_rss_mib": 16.25,
+          "user_seconds": 0.055396,
+          "system_seconds": 0.0045379999999999995,
+          "trial": 2,
+          "order": 0
+        },
+        {
+          "seconds": 0.06555116598610766,
+          "peak_rss_mib": 16.25,
+          "user_seconds": 0.057636,
+          "system_seconds": 0.004304,
+          "trial": 3,
+          "order": 0
+        },
+        {
+          "seconds": 0.06352783300098963,
+          "peak_rss_mib": 16.25,
+          "user_seconds": 0.055514,
+          "system_seconds": 0.004086,
+          "trial": 4,
+          "order": 0
+        }
+      ],
+      "median_seconds": 0.06555116598610766,
+      "min_seconds": 0.06352783300098963,
+      "max_seconds": 0.06607458301004954,
+      "stdev_seconds": 0.0011786676567492908,
+      "throughput_mib_s": 208.66393871644524,
+      "median_peak_rss_mib": 16.25
+    },
+    {
+      "dataset": "100000",
+      "mode": "search",
+      "tool": "python",
+      "command": [
+        "/opt/homebrew/opt/python@3.13/bin/python3.13",
+        "/Users/yashashvis/Documents/Codex/2026-12-27/r/outputs/logs/benchmarks/reference.py",
+        "/Users/yashashvis/Documents/Codex/2026-12-27/r/work/benchmark-data/100000.jsonl",
+        "search",
+        "10000"
+      ],
+      "verification": {
+        "lines": 100000,
+        "matched": 12500,
+        "retained": 10000,
+        "groups": 1,
+        "dropped": 2500,
+        "exact_report_equality": true
+      },
+      "samples": [
+        {
+          "seconds": 0.19120200001634657,
+          "peak_rss_mib": 21.328125,
+          "user_seconds": 0.176333,
+          "system_seconds": 0.008314,
+          "trial": 0,
+          "order": 1
+        },
+        {
+          "seconds": 0.19262941600754857,
+          "peak_rss_mib": 21.28125,
+          "user_seconds": 0.179256,
+          "system_seconds": 0.007963999999999999,
+          "trial": 1,
+          "order": 2
+        },
+        {
+          "seconds": 0.19567391599412076,
+          "peak_rss_mib": 21.375,
+          "user_seconds": 0.17845899999999998,
+          "system_seconds": 0.009035999999999999,
+          "trial": 2,
+          "order": 1
+        },
+        {
+          "seconds": 0.1949879160092678,
+          "peak_rss_mib": 21.390625,
+          "user_seconds": 0.179775,
+          "system_seconds": 0.009337999999999999,
+          "trial": 3,
+          "order": 1
+        },
+        {
+          "seconds": 0.1925524999969639,
+          "peak_rss_mib": 21.390625,
+          "user_seconds": 0.177727,
+          "system_seconds": 0.008427,
+          "trial": 4,
+          "order": 2
+        }
+      ],
+      "median_seconds": 0.19262941600754857,
+      "min_seconds": 0.19120200001634657,
+      "max_seconds": 0.19567391599412076,
+      "stdev_seconds": 0.0018597723313064228,
+      "throughput_mib_s": 71.0076620986106,
+      "median_peak_rss_mib": 21.375
+    },
+    {
+      "dataset": "100000",
+      "mode": "search",
+      "tool": "jq",
+      "command": [
+        "/usr/bin/jq",
+        "-Rnc",
+        "--arg",
+        "mode",
+        "search",
+        "--arg",
+        "source",
+        "/Users/yashashvis/Documents/Codex/2026-12-27/r/work/benchmark-data/100000.jsonl",
+        "--argjson",
+        "limit",
+        "10000",
+        "-f",
+        "/Users/yashashvis/Documents/Codex/2026-12-27/r/outputs/logs/benchmarks/report.jq",
+        "/Users/yashashvis/Documents/Codex/2026-12-27/r/work/benchmark-data/100000.jsonl"
+      ],
+      "verification": {
+        "lines": 100000,
+        "matched": 12500,
+        "retained": 10000,
+        "groups": 1,
+        "dropped": 2500,
+        "exact_report_equality": true
+      },
+      "samples": [
+        {
+          "seconds": 1.2735341250081547,
+          "peak_rss_mib": 24.015625,
+          "user_seconds": 1.256589,
+          "system_seconds": 0.012967999999999999,
+          "trial": 0,
+          "order": 2
+        },
+        {
+          "seconds": 1.2448500000173226,
+          "peak_rss_mib": 24.015625,
+          "user_seconds": 1.231397,
+          "system_seconds": 0.010915,
+          "trial": 1,
+          "order": 0
+        },
+        {
+          "seconds": 1.406836000009207,
+          "peak_rss_mib": 26.34375,
+          "user_seconds": 1.35698,
+          "system_seconds": 0.044261999999999996,
+          "trial": 2,
+          "order": 2
+        },
+        {
+          "seconds": 1.2954652920016088,
+          "peak_rss_mib": 24.015625,
+          "user_seconds": 1.281362,
+          "system_seconds": 0.01043,
+          "trial": 3,
+          "order": 2
+        },
+        {
+          "seconds": 1.2411697499919683,
+          "peak_rss_mib": 24.015625,
+          "user_seconds": 1.2255,
+          "system_seconds": 0.011786999999999999,
+          "trial": 4,
+          "order": 1
+        }
+      ],
+      "median_seconds": 1.2735341250081547,
+      "min_seconds": 1.2411697499919683,
+      "max_seconds": 1.406836000009207,
+      "stdev_seconds": 0.0677245379668448,
+      "throughput_mib_s": 10.740320352255276,
+      "median_peak_rss_mib": 24.015625
+    },
+    {
+      "dataset": "100000",
+      "mode": "where",
+      "tool": "logs",
+      "command": [
+        "/Users/yashashvis/Documents/Codex/2026-12-27/r/outputs/logs/build/logs",
+        "/Users/yashashvis/Documents/Codex/2026-12-27/r/work/benchmark-data/100000.jsonl",
+        "--limit",
+        "10000",
+        "--json",
+        "--where",
+        "status >= 500"
+      ],
+      "verification": {
+        "lines": 100000,
+        "matched": 25000,
+        "retained": 10000,
+        "groups": 2,
+        "dropped": 15000,
+        "exact_report_equality": true
+      },
+      "samples": [
+        {
+          "seconds": 0.08079170799464919,
+          "peak_rss_mib": 16.5625,
+          "user_seconds": 0.073532,
+          "system_seconds": 0.004282,
+          "trial": 0,
+          "order": 0
+        },
+        {
+          "seconds": 0.08103937498526648,
+          "peak_rss_mib": 16.5625,
+          "user_seconds": 0.073338,
+          "system_seconds": 0.0043289999999999995,
+          "trial": 1,
+          "order": 2
+        },
+        {
+          "seconds": 0.08262683299835771,
+          "peak_rss_mib": 16.5625,
+          "user_seconds": 0.075096,
+          "system_seconds": 0.004352,
+          "trial": 2,
+          "order": 1
+        },
+        {
+          "seconds": 0.08174933298141696,
+          "peak_rss_mib": 16.5625,
+          "user_seconds": 0.073803,
+          "system_seconds": 0.004154,
+          "trial": 3,
+          "order": 1
+        },
+        {
+          "seconds": 0.08089837498846464,
+          "peak_rss_mib": 16.5625,
+          "user_seconds": 0.073003,
+          "system_seconds": 0.004092999999999999,
+          "trial": 4,
+          "order": 2
+        }
+      ],
+      "median_seconds": 0.08103937498526648,
+      "min_seconds": 0.08079170799464919,
+      "max_seconds": 0.08262683299835771,
+      "stdev_seconds": 0.0007708142888049278,
+      "throughput_mib_s": 168.78418033953847,
+      "median_peak_rss_mib": 16.5625
+    },
+    {
+      "dataset": "100000",
+      "mode": "where",
+      "tool": "python",
+      "command": [
+        "/opt/homebrew/opt/python@3.13/bin/python3.13",
+        "/Users/yashashvis/Documents/Codex/2026-12-27/r/outputs/logs/benchmarks/reference.py",
+        "/Users/yashashvis/Documents/Codex/2026-12-27/r/work/benchmark-data/100000.jsonl",
+        "where",
+        "10000"
+      ],
+      "verification": {
+        "lines": 100000,
+        "matched": 25000,
+        "retained": 10000,
+        "groups": 2,
+        "dropped": 15000,
+        "exact_report_equality": true
+      },
+      "samples": [
+        {
+          "seconds": 0.1842705410090275,
+          "peak_rss_mib": 21.59375,
+          "user_seconds": 0.169711,
+          "system_seconds": 0.008546,
+          "trial": 0,
+          "order": 1
+        },
+        {
+          "seconds": 0.1808324590092525,
+          "peak_rss_mib": 21.484375,
+          "user_seconds": 0.166958,
+          "system_seconds": 0.008398,
+          "trial": 1,
+          "order": 0
+        },
+        {
+          "seconds": 0.17704770801356062,
+          "peak_rss_mib": 21.546875,
+          "user_seconds": 0.163152,
+          "system_seconds": 0.007981,
+          "trial": 2,
+          "order": 2
+        },
+        {
+          "seconds": 0.1830774160043802,
+          "peak_rss_mib": 21.515625,
+          "user_seconds": 0.16863,
+          "system_seconds": 0.008215,
+          "trial": 3,
+          "order": 0
+        },
+        {
+          "seconds": 0.17759649999788962,
+          "peak_rss_mib": 21.4375,
+          "user_seconds": 0.16450499999999998,
+          "system_seconds": 0.0074529999999999996,
+          "trial": 4,
+          "order": 1
+        }
+      ],
+      "median_seconds": 0.1808324590092525,
+      "min_seconds": 0.17704770801356062,
+      "max_seconds": 0.1842705410090275,
+      "stdev_seconds": 0.0032131813605214797,
+      "throughput_mib_s": 75.6399849731449,
+      "median_peak_rss_mib": 21.515625
+    },
+    {
+      "dataset": "100000",
+      "mode": "where",
+      "tool": "jq",
+      "command": [
+        "/usr/bin/jq",
+        "-Rnc",
+        "--arg",
+        "mode",
+        "where",
+        "--arg",
+        "source",
+        "/Users/yashashvis/Documents/Codex/2026-12-27/r/work/benchmark-data/100000.jsonl",
+        "--argjson",
+        "limit",
+        "10000",
+        "-f",
+        "/Users/yashashvis/Documents/Codex/2026-12-27/r/outputs/logs/benchmarks/report.jq",
+        "/Users/yashashvis/Documents/Codex/2026-12-27/r/work/benchmark-data/100000.jsonl"
+      ],
+      "verification": {
+        "lines": 100000,
+        "matched": 25000,
+        "retained": 10000,
+        "groups": 2,
+        "dropped": 15000,
+        "exact_report_equality": true
+      },
+      "samples": [
+        {
+          "seconds": 1.0565107919974253,
+          "peak_rss_mib": 24.421875,
+          "user_seconds": 1.041905,
+          "system_seconds": 0.010705,
+          "trial": 0,
+          "order": 2
+        },
+        {
+          "seconds": 1.0753138330182992,
+          "peak_rss_mib": 24.4375,
+          "user_seconds": 1.060378,
+          "system_seconds": 0.010782,
+          "trial": 1,
+          "order": 1
+        },
+        {
+          "seconds": 1.1059671249822713,
+          "peak_rss_mib": 24.796875,
+          "user_seconds": 1.090126,
+          "system_seconds": 0.010768999999999999,
+          "trial": 2,
+          "order": 0
+        },
+        {
+          "seconds": 1.0856607499881648,
+          "peak_rss_mib": 24.546875,
+          "user_seconds": 1.073216,
+          "system_seconds": 0.008319,
+          "trial": 3,
+          "order": 2
+        },
+        {
+          "seconds": 1.071643542003585,
+          "peak_rss_mib": 24.421875,
+          "user_seconds": 1.058053,
+          "system_seconds": 0.010398,
+          "trial": 4,
+          "order": 0
+        }
+      ],
+      "median_seconds": 1.0753138330182992,
+      "min_seconds": 1.0565107919974253,
+      "max_seconds": 1.1059671249822713,
+      "stdev_seconds": 0.01833752541412412,
+      "throughput_mib_s": 12.720160442578377,
+      "median_peak_rss_mib": 24.4375
+    },
+    {
+      "dataset": "100000",
+      "mode": "raw-search-only",
+      "tool": "rg",
+      "command": [
+        "/Applications/ChatGPT.app/Contents/Resources/codex-cli/codex-path/rg",
+        "--no-config",
+        "-i",
+        "-F",
+        "-c",
+        "timeout",
+        "/Users/yashashvis/Documents/Codex/2026-12-27/r/work/benchmark-data/100000.jsonl"
+      ],
+      "samples": [
+        {
+          "seconds": 0.009401583985891193,
+          "peak_rss_mib": 4.0625,
+          "user_seconds": 0.0051719999999999995,
+          "system_seconds": 0.0017959999999999999
+        },
+        {
+          "seconds": 0.008867583994287997,
+          "peak_rss_mib": 4.15625,
+          "user_seconds": 0.005051,
+          "system_seconds": 0.001816
+        },
+        {
+          "seconds": 0.010081709013320506,
+          "peak_rss_mib": 4.09375,
+          "user_seconds": 0.0050149999999999995,
+          "system_seconds": 0.002038
+        },
+        {
+          "seconds": 0.009925207996275276,
+          "peak_rss_mib": 4.046875,
+          "user_seconds": 0.005013999999999999,
+          "system_seconds": 0.001847
+        },
+        {
+          "seconds": 0.00987350000650622,
+          "peak_rss_mib": 4.09375,
+          "user_seconds": 0.004907,
+          "system_seconds": 0.0017339999999999999
+        }
+      ],
+      "median_seconds": 0.00987350000650622,
+      "min_seconds": 0.008867583994287997,
+      "max_seconds": 0.010081709013320506,
+      "stdev_seconds": 0.0004959669983401009,
+      "throughput_mib_s": 1385.3410111007613,
+      "median_peak_rss_mib": 4.09375
+    },
+    {
+      "dataset": "1000000",
+      "mode": "all",
+      "tool": "logs",
+      "command": [
+        "/Users/yashashvis/Documents/Codex/2026-12-27/r/outputs/logs/build/logs",
+        "/Users/yashashvis/Documents/Codex/2026-12-27/r/work/benchmark-data/1000000.jsonl",
+        "--limit",
+        "10000",
+        "--json"
+      ],
+      "verification": {
+        "lines": 1000000,
+        "matched": 1000000,
+        "retained": 10000,
+        "groups": 8,
+        "dropped": 990000,
+        "exact_report_equality": true
+      },
+      "samples": [
+        {
+          "seconds": 0.5170578749966808,
+          "peak_rss_mib": 16.265625,
+          "user_seconds": 0.48976499999999995,
+          "system_seconds": 0.023242,
+          "trial": 0,
+          "order": 0
+        },
+        {
+          "seconds": 0.5290595420228783,
+          "peak_rss_mib": 16.265625,
+          "user_seconds": 0.501203,
+          "system_seconds": 0.023156,
+          "trial": 1,
+          "order": 1
+        },
+        {
+          "seconds": 0.5094715419982094,
+          "peak_rss_mib": 16.265625,
+          "user_seconds": 0.48457,
+          "system_seconds": 0.021432,
+          "trial": 2,
+          "order": 1
+        },
+        {
+          "seconds": 0.5134557090059388,
+          "peak_rss_mib": 16.265625,
+          "user_seconds": 0.48763399999999996,
+          "system_seconds": 0.021727999999999997,
+          "trial": 3,
+          "order": 2
+        },
+        {
+          "seconds": 0.5192738749901764,
+          "peak_rss_mib": 16.265625,
+          "user_seconds": 0.49356799999999995,
+          "system_seconds": 0.021452,
+          "trial": 4,
+          "order": 0
+        }
+      ],
+      "median_seconds": 0.5170578749966808,
+      "min_seconds": 0.5094715419982094,
+      "max_seconds": 0.5290595420228783,
+      "stdev_seconds": 0.007376373495425554,
+      "throughput_mib_s": 266.3987346734112,
+      "median_peak_rss_mib": 16.265625
+    },
+    {
+      "dataset": "1000000",
+      "mode": "all",
+      "tool": "python",
+      "command": [
+        "/opt/homebrew/opt/python@3.13/bin/python3.13",
+        "/Users/yashashvis/Documents/Codex/2026-12-27/r/outputs/logs/benchmarks/reference.py",
+        "/Users/yashashvis/Documents/Codex/2026-12-27/r/work/benchmark-data/1000000.jsonl",
+        "all",
+        "10000"
+      ],
+      "verification": {
+        "lines": 1000000,
+        "matched": 1000000,
+        "retained": 10000,
+        "groups": 8,
+        "dropped": 990000,
+        "exact_report_equality": true
+      },
+      "samples": [
+        {
+          "seconds": 1.0953909160161857,
+          "peak_rss_mib": 21.359375,
+          "user_seconds": 1.058543,
+          "system_seconds": 0.025790999999999998,
+          "trial": 0,
+          "order": 2
+        },
+        {
+          "seconds": 1.0962214169849176,
+          "peak_rss_mib": 21.296875,
+          "user_seconds": 1.065905,
+          "system_seconds": 0.024096,
+          "trial": 1,
+          "order": 2
+        },
+        {
+          "seconds": 1.1060888750071172,
+          "peak_rss_mib": 21.359375,
+          "user_seconds": 1.074979,
+          "system_seconds": 0.024487,
+          "trial": 2,
+          "order": 2
+        },
+        {
+          "seconds": 1.0876450409996323,
+          "peak_rss_mib": 21.359375,
+          "user_seconds": 1.055958,
+          "system_seconds": 0.025460999999999998,
+          "trial": 3,
+          "order": 1
+        },
+        {
+          "seconds": 1.095221791008953,
+          "peak_rss_mib": 21.359375,
+          "user_seconds": 1.064583,
+          "system_seconds": 0.024539,
+          "trial": 4,
+          "order": 1
+        }
+      ],
+      "median_seconds": 1.0953909160161857,
+      "min_seconds": 1.0876450409996323,
+      "max_seconds": 1.1060888750071172,
+      "stdev_seconds": 0.006567949126805398,
+      "throughput_mib_s": 125.74831654894174,
+      "median_peak_rss_mib": 21.359375
+    },
+    {
+      "dataset": "1000000",
+      "mode": "all",
+      "tool": "jq",
+      "command": [
+        "/usr/bin/jq",
+        "-Rnc",
+        "--arg",
+        "mode",
+        "all",
+        "--arg",
+        "source",
+        "/Users/yashashvis/Documents/Codex/2026-12-27/r/work/benchmark-data/1000000.jsonl",
+        "--argjson",
+        "limit",
+        "10000",
+        "-f",
+        "/Users/yashashvis/Documents/Codex/2026-12-27/r/outputs/logs/benchmarks/report.jq",
+        "/Users/yashashvis/Documents/Codex/2026-12-27/r/work/benchmark-data/1000000.jsonl"
+      ],
+      "verification": {
+        "lines": 1000000,
+        "matched": 1000000,
+        "retained": 10000,
+        "groups": 8,
+        "dropped": 990000,
+        "exact_report_equality": true
+      },
+      "samples": [
+        {
+          "seconds": 9.718441875011194,
+          "peak_rss_mib": 24.28125,
+          "user_seconds": 9.556677,
+          "system_seconds": 0.054528,
+          "trial": 0,
+          "order": 1
+        },
+        {
+          "seconds": 9.250432541011833,
+          "peak_rss_mib": 24.28125,
+          "user_seconds": 9.19413,
+          "system_seconds": 0.050176,
+          "trial": 1,
+          "order": 0
+        },
+        {
+          "seconds": 9.51493995799683,
+          "peak_rss_mib": 24.265625,
+          "user_seconds": 9.458134,
+          "system_seconds": 0.051888,
+          "trial": 2,
+          "order": 0
+        },
+        {
+          "seconds": 9.303973667003447,
+          "peak_rss_mib": 24.296875,
+          "user_seconds": 9.247009,
+          "system_seconds": 0.052121999999999995,
+          "trial": 3,
+          "order": 0
+        },
+        {
+          "seconds": 9.604372458008584,
+          "peak_rss_mib": 24.265625,
+          "user_seconds": 9.528086,
+          "system_seconds": 0.058897,
+          "trial": 4,
+          "order": 2
+        }
+      ],
+      "median_seconds": 9.51493995799683,
+      "min_seconds": 9.250432541011833,
+      "max_seconds": 9.718441875011194,
+      "stdev_seconds": 0.19825364644451224,
+      "throughput_mib_s": 14.476556264159292,
+      "median_peak_rss_mib": 24.28125
+    },
+    {
+      "dataset": "1000000",
+      "mode": "search",
+      "tool": "logs",
+      "command": [
+        "/Users/yashashvis/Documents/Codex/2026-12-27/r/outputs/logs/build/logs",
+        "/Users/yashashvis/Documents/Codex/2026-12-27/r/work/benchmark-data/1000000.jsonl",
+        "--limit",
+        "10000",
+        "--json",
+        "--search",
+        "timeout"
+      ],
+      "verification": {
+        "lines": 1000000,
+        "matched": 125000,
+        "retained": 10000,
+        "groups": 1,
+        "dropped": 115000,
+        "exact_report_equality": true
+      },
+      "samples": [
+        {
+          "seconds": 0.5479439999908209,
+          "peak_rss_mib": 16.28125,
+          "user_seconds": 0.5210279999999999,
+          "system_seconds": 0.023749,
+          "trial": 0,
+          "order": 1
+        },
+        {
+          "seconds": 0.5418735409912188,
+          "peak_rss_mib": 16.28125,
+          "user_seconds": 0.516181,
+          "system_seconds": 0.021507,
+          "trial": 1,
+          "order": 1
+        },
+        {
+          "seconds": 0.5411039590253495,
+          "peak_rss_mib": 16.28125,
+          "user_seconds": 0.51466,
+          "system_seconds": 0.022432,
+          "trial": 2,
+          "order": 1
+        },
+        {
+          "seconds": 0.5321527500054799,
+          "peak_rss_mib": 16.28125,
+          "user_seconds": 0.507431,
+          "system_seconds": 0.021450999999999998,
+          "trial": 3,
+          "order": 2
+        },
+        {
+          "seconds": 0.5406764590006787,
+          "peak_rss_mib": 16.28125,
+          "user_seconds": 0.51564,
+          "system_seconds": 0.0212,
+          "trial": 4,
+          "order": 2
+        }
+      ],
+      "median_seconds": 0.5411039590253495,
+      "min_seconds": 0.5321527500054799,
+      "max_seconds": 0.5479439999908209,
+      "stdev_seconds": 0.005636031025128034,
+      "throughput_mib_s": 254.56025843933182,
+      "median_peak_rss_mib": 16.28125
+    },
+    {
+      "dataset": "1000000",
+      "mode": "search",
+      "tool": "python",
+      "command": [
+        "/opt/homebrew/opt/python@3.13/bin/python3.13",
+        "/Users/yashashvis/Documents/Codex/2026-12-27/r/outputs/logs/benchmarks/reference.py",
+        "/Users/yashashvis/Documents/Codex/2026-12-27/r/work/benchmark-data/1000000.jsonl",
+        "search",
+        "10000"
+      ],
+      "verification": {
+        "lines": 1000000,
+        "matched": 125000,
+        "retained": 10000,
+        "groups": 1,
+        "dropped": 115000,
+        "exact_report_equality": true
+      },
+      "samples": [
+        {
+          "seconds": 1.2580802500015125,
+          "peak_rss_mib": 21.328125,
+          "user_seconds": 1.220021,
+          "system_seconds": 0.029602999999999997,
+          "trial": 0,
+          "order": 2
+        },
+        {
+          "seconds": 1.2564830830087885,
+          "peak_rss_mib": 21.328125,
+          "user_seconds": 1.21818,
+          "system_seconds": 0.029445,
+          "trial": 1,
+          "order": 2
+        },
+        {
+          "seconds": 1.226162833016133,
+          "peak_rss_mib": 21.328125,
+          "user_seconds": 1.192535,
+          "system_seconds": 0.02734,
+          "trial": 2,
+          "order": 2
+        },
+        {
+          "seconds": 1.2398657079902478,
+          "peak_rss_mib": 21.375,
+          "user_seconds": 1.206707,
+          "system_seconds": 0.027032,
+          "trial": 3,
+          "order": 0
+        },
+        {
+          "seconds": 1.2614213339984417,
+          "peak_rss_mib": 21.421875,
+          "user_seconds": 1.226694,
+          "system_seconds": 0.027634,
+          "trial": 4,
+          "order": 0
+        }
+      ],
+      "median_seconds": 1.2564830830087885,
+      "min_seconds": 1.226162833016133,
+      "max_seconds": 1.2614213339984417,
+      "stdev_seconds": 0.01496599738409954,
+      "throughput_mib_s": 109.62627791390258,
+      "median_peak_rss_mib": 21.328125
+    },
+    {
+      "dataset": "1000000",
+      "mode": "search",
+      "tool": "jq",
+      "command": [
+        "/usr/bin/jq",
+        "-Rnc",
+        "--arg",
+        "mode",
+        "search",
+        "--arg",
+        "source",
+        "/Users/yashashvis/Documents/Codex/2026-12-27/r/work/benchmark-data/1000000.jsonl",
+        "--argjson",
+        "limit",
+        "10000",
+        "-f",
+        "/Users/yashashvis/Documents/Codex/2026-12-27/r/outputs/logs/benchmarks/report.jq",
+        "/Users/yashashvis/Documents/Codex/2026-12-27/r/work/benchmark-data/1000000.jsonl"
+      ],
+      "verification": {
+        "lines": 1000000,
+        "matched": 125000,
+        "retained": 10000,
+        "groups": 1,
+        "dropped": 115000,
+        "exact_report_equality": true
+      },
+      "samples": [
+        {
+          "seconds": 9.161827333009569,
+          "peak_rss_mib": 24.515625,
+          "user_seconds": 8.934019,
+          "system_seconds": 0.11046199999999999,
+          "trial": 0,
+          "order": 0
+        },
+        {
+          "seconds": 9.106879917002516,
+          "peak_rss_mib": 24.46875,
+          "user_seconds": 8.882278,
+          "system_seconds": 0.099339,
+          "trial": 1,
+          "order": 0
+        },
+        {
+          "seconds": 8.523406958993291,
+          "peak_rss_mib": 24.015625,
+          "user_seconds": 8.461612,
+          "system_seconds": 0.058065,
+          "trial": 2,
+          "order": 0
+        },
+        {
+          "seconds": 8.601034457999049,
+          "peak_rss_mib": 24.0625,
+          "user_seconds": 8.516913,
+          "system_seconds": 0.06511499999999999,
+          "trial": 3,
+          "order": 1
+        },
+        {
+          "seconds": 8.630393291998189,
+          "peak_rss_mib": 24.0625,
+          "user_seconds": 8.566696,
+          "system_seconds": 0.057964999999999996,
+          "trial": 4,
+          "order": 1
+        }
+      ],
+      "median_seconds": 8.630393291998189,
+      "min_seconds": 8.523406958993291,
+      "max_seconds": 9.161827333009569,
+      "stdev_seconds": 0.30407272577536243,
+      "throughput_mib_s": 15.960288134232513,
+      "median_peak_rss_mib": 24.0625
+    },
+    {
+      "dataset": "1000000",
+      "mode": "where",
+      "tool": "logs",
+      "command": [
+        "/Users/yashashvis/Documents/Codex/2026-12-27/r/outputs/logs/build/logs",
+        "/Users/yashashvis/Documents/Codex/2026-12-27/r/work/benchmark-data/1000000.jsonl",
+        "--limit",
+        "10000",
+        "--json",
+        "--where",
+        "status >= 500"
+      ],
+      "verification": {
+        "lines": 1000000,
+        "matched": 250000,
+        "retained": 10000,
+        "groups": 2,
+        "dropped": 240000,
+        "exact_report_equality": true
+      },
+      "samples": [
+        {
+          "seconds": 0.6765769170015119,
+          "peak_rss_mib": 16.5625,
+          "user_seconds": 0.651447,
+          "system_seconds": 0.021928,
+          "trial": 0,
+          "order": 1
+        },
+        {
+          "seconds": 0.6771602920198347,
+          "peak_rss_mib": 16.5625,
+          "user_seconds": 0.651569,
+          "system_seconds": 0.022153,
+          "trial": 1,
+          "order": 0
+        },
+        {
+          "seconds": 0.68264129201998,
+          "peak_rss_mib": 16.546875,
+          "user_seconds": 0.656701,
+          "system_seconds": 0.021972,
+          "trial": 2,
+          "order": 1
+        },
+        {
+          "seconds": 0.6803067500004545,
+          "peak_rss_mib": 16.5625,
+          "user_seconds": 0.65437,
+          "system_seconds": 0.022064999999999998,
+          "trial": 3,
+          "order": 0
+        },
+        {
+          "seconds": 0.6839156670030206,
+          "peak_rss_mib": 16.5625,
+          "user_seconds": 0.658123,
+          "system_seconds": 0.022054,
+          "trial": 4,
+          "order": 0
+        }
+      ],
+      "median_seconds": 0.6803067500004545,
+      "min_seconds": 0.6765769170015119,
+      "max_seconds": 0.6839156670030206,
+      "stdev_seconds": 0.003244695105243808,
+      "throughput_mib_s": 202.47272815086217,
+      "median_peak_rss_mib": 16.5625
+    },
+    {
+      "dataset": "1000000",
+      "mode": "where",
+      "tool": "python",
+      "command": [
+        "/opt/homebrew/opt/python@3.13/bin/python3.13",
+        "/Users/yashashvis/Documents/Codex/2026-12-27/r/outputs/logs/benchmarks/reference.py",
+        "/Users/yashashvis/Documents/Codex/2026-12-27/r/work/benchmark-data/1000000.jsonl",
+        "where",
+        "10000"
+      ],
+      "verification": {
+        "lines": 1000000,
+        "matched": 250000,
+        "retained": 10000,
+        "groups": 2,
+        "dropped": 240000,
+        "exact_report_equality": true
+      },
+      "samples": [
+        {
+          "seconds": 1.144712042005267,
+          "peak_rss_mib": 21.5,
+          "user_seconds": 1.111151,
+          "system_seconds": 0.027476999999999998,
+          "trial": 0,
+          "order": 0
+        },
+        {
+          "seconds": 1.1568366249848623,
+          "peak_rss_mib": 21.59375,
+          "user_seconds": 1.123264,
+          "system_seconds": 0.027594999999999998,
+          "trial": 1,
+          "order": 2
+        },
+        {
+          "seconds": 1.1224245420016814,
+          "peak_rss_mib": 21.59375,
+          "user_seconds": 1.089869,
+          "system_seconds": 0.027465,
+          "trial": 2,
+          "order": 0
+        },
+        {
+          "seconds": 1.1260484580125194,
+          "peak_rss_mib": 21.5625,
+          "user_seconds": 1.093708,
+          "system_seconds": 0.026757,
+          "trial": 3,
+          "order": 2
+        },
+        {
+          "seconds": 1.1241929579991847,
+          "peak_rss_mib": 21.5,
+          "user_seconds": 1.091067,
+          "system_seconds": 0.026973999999999998,
+          "trial": 4,
+          "order": 1
+        }
+      ],
+      "median_seconds": 1.1260484580125194,
+      "min_seconds": 1.1224245420016814,
+      "max_seconds": 1.1568366249848623,
+      "stdev_seconds": 0.015215970167007509,
+      "throughput_mib_s": 122.32472117155294,
+      "median_peak_rss_mib": 21.5625
+    },
+    {
+      "dataset": "1000000",
+      "mode": "where",
+      "tool": "jq",
+      "command": [
+        "/usr/bin/jq",
+        "-Rnc",
+        "--arg",
+        "mode",
+        "where",
+        "--arg",
+        "source",
+        "/Users/yashashvis/Documents/Codex/2026-12-27/r/work/benchmark-data/1000000.jsonl",
+        "--argjson",
+        "limit",
+        "10000",
+        "-f",
+        "/Users/yashashvis/Documents/Codex/2026-12-27/r/outputs/logs/benchmarks/report.jq",
+        "/Users/yashashvis/Documents/Codex/2026-12-27/r/work/benchmark-data/1000000.jsonl"
+      ],
+      "verification": {
+        "lines": 1000000,
+        "matched": 250000,
+        "retained": 10000,
+        "groups": 2,
+        "dropped": 240000,
+        "exact_report_equality": true
+      },
+      "samples": [
+        {
+          "seconds": 6.468005249975249,
+          "peak_rss_mib": 24.4375,
+          "user_seconds": 6.414129,
+          "system_seconds": 0.049411,
+          "trial": 0,
+          "order": 2
+        },
+        {
+          "seconds": 6.3143885000026785,
+          "peak_rss_mib": 24.421875,
+          "user_seconds": 6.259154,
+          "system_seconds": 0.050941999999999994,
+          "trial": 1,
+          "order": 1
+        },
+        {
+          "seconds": 6.4517397500167135,
+          "peak_rss_mib": 24.421875,
+          "user_seconds": 6.39512,
+          "system_seconds": 0.052575,
+          "trial": 2,
+          "order": 2
+        },
+        {
+          "seconds": 6.359375625004759,
+          "peak_rss_mib": 24.453125,
+          "user_seconds": 6.303533,
+          "system_seconds": 0.049011,
+          "trial": 3,
+          "order": 1
+        },
+        {
+          "seconds": 6.253325958998175,
+          "peak_rss_mib": 24.734375,
+          "user_seconds": 6.199882,
+          "system_seconds": 0.049529,
+          "trial": 4,
+          "order": 2
+        }
+      ],
+      "median_seconds": 6.359375625004759,
+      "min_seconds": 6.253325958998175,
+      "max_seconds": 6.468005249975249,
+      "stdev_seconds": 0.09097082023447473,
+      "throughput_mib_s": 21.659919428322098,
+      "median_peak_rss_mib": 24.4375
+    },
+    {
+      "dataset": "1000000",
+      "mode": "raw-search-only",
+      "tool": "rg",
+      "command": [
+        "/Applications/ChatGPT.app/Contents/Resources/codex-cli/codex-path/rg",
+        "--no-config",
+        "-i",
+        "-F",
+        "-c",
+        "timeout",
+        "/Users/yashashvis/Documents/Codex/2026-12-27/r/work/benchmark-data/1000000.jsonl"
+      ],
+      "samples": [
+        {
+          "seconds": 0.05220824998104945,
+          "peak_rss_mib": 4.078125,
+          "user_seconds": 0.039599999999999996,
+          "system_seconds": 0.010188
+        },
+        {
+          "seconds": 0.053450250008609146,
+          "peak_rss_mib": 4.078125,
+          "user_seconds": 0.040988,
+          "system_seconds": 0.010229
+        },
+        {
+          "seconds": 0.05246775000705384,
+          "peak_rss_mib": 4.09375,
+          "user_seconds": 0.039993999999999995,
+          "system_seconds": 0.010008999999999999
+        },
+        {
+          "seconds": 0.05215174998738803,
+          "peak_rss_mib": 4.09375,
+          "user_seconds": 0.039665,
+          "system_seconds": 0.010196
+        },
+        {
+          "seconds": 0.05186304199742153,
+          "peak_rss_mib": 4.109375,
+          "user_seconds": 0.039649,
+          "system_seconds": 0.009991
+        }
+      ],
+      "median_seconds": 0.05220824998104945,
+      "min_seconds": 0.05186304199742153,
+      "max_seconds": 0.053450250008609146,
+      "stdev_seconds": 0.0006104008131939646,
+      "throughput_mib_s": 2638.34860777821,
+      "median_peak_rss_mib": 4.09375
+    },
+    {
+      "dataset": "100000-unique",
+      "mode": "all",
+      "tool": "logs",
+      "command": [
+        "/Users/yashashvis/Documents/Codex/2026-12-27/r/outputs/logs/build/logs",
+        "/Users/yashashvis/Documents/Codex/2026-12-27/r/work/benchmark-data/100000-unique.jsonl",
+        "--limit",
+        "10000",
+        "--json"
+      ],
+      "verification": {
+        "lines": 100000,
+        "matched": 100000,
+        "retained": 10000,
+        "groups": 10000,
+        "dropped": 90000,
+        "exact_report_equality": true
+      },
+      "samples": [
+        {
+          "seconds": 0.06575412501115352,
+          "peak_rss_mib": 20.0,
+          "user_seconds": 0.05785,
+          "system_seconds": 0.004062,
+          "trial": 0,
+          "order": 1
+        },
+        {
+          "seconds": 0.0660178330144845,
+          "peak_rss_mib": 19.984375,
+          "user_seconds": 0.059548,
+          "system_seconds": 0.00414,
+          "trial": 1,
+          "order": 2
+        },
+        {
+          "seconds": 0.06677279199357145,
+          "peak_rss_mib": 19.984375,
+          "user_seconds": 0.059441999999999995,
+          "system_seconds": 0.004186,
+          "trial": 2,
+          "order": 2
+        },
+        {
+          "seconds": 0.06681287501123734,
+          "peak_rss_mib": 19.984375,
+          "user_seconds": 0.059446,
+          "system_seconds": 0.004182,
+          "trial": 3,
+          "order": 0
+        },
+        {
+          "seconds": 0.06561074999626726,
+          "peak_rss_mib": 19.984375,
+          "user_seconds": 0.058837,
+          "system_seconds": 0.004033999999999999,
+          "trial": 4,
+          "order": 2
+        }
+      ],
+      "median_seconds": 0.0660178330144845,
+      "min_seconds": 0.06561074999626726,
+      "max_seconds": 0.06681287501123734,
+      "stdev_seconds": 0.0005662842269349689,
+      "throughput_mib_s": 217.3009298934968,
+      "median_peak_rss_mib": 19.984375
+    },
+    {
+      "dataset": "100000-unique",
+      "mode": "all",
+      "tool": "python",
+      "command": [
+        "/opt/homebrew/opt/python@3.13/bin/python3.13",
+        "/Users/yashashvis/Documents/Codex/2026-12-27/r/outputs/logs/benchmarks/reference.py",
+        "/Users/yashashvis/Documents/Codex/2026-12-27/r/work/benchmark-data/100000-unique.jsonl",
+        "all",
+        "10000"
+      ],
+      "verification": {
+        "lines": 100000,
+        "matched": 100000,
+        "retained": 10000,
+        "groups": 10000,
+        "dropped": 90000,
+        "exact_report_equality": true
+      },
+      "samples": [
+        {
+          "seconds": 0.19980045800912194,
+          "peak_rss_mib": 26.203125,
+          "user_seconds": 0.186406,
+          "system_seconds": 0.007542999999999999,
+          "trial": 0,
+          "order": 2
+        },
+        {
+          "seconds": 0.20343933298136108,
+          "peak_rss_mib": 26.359375,
+          "user_seconds": 0.191236,
+          "system_seconds": 0.008804,
+          "trial": 1,
+          "order": 1
+        },
+        {
+          "seconds": 0.20040191602311097,
+          "peak_rss_mib": 26.140625,
+          "user_seconds": 0.188689,
+          "system_seconds": 0.008128999999999999,
+          "trial": 2,
+          "order": 0
+        },
+        {
+          "seconds": 0.20882079200237058,
+          "peak_rss_mib": 26.25,
+          "user_seconds": 0.195934,
+          "system_seconds": 0.007951999999999999,
+          "trial": 3,
+          "order": 1
+        },
+        {
+          "seconds": 0.1984610409999732,
+          "peak_rss_mib": 26.15625,
+          "user_seconds": 0.18393199999999998,
+          "system_seconds": 0.007626,
+          "trial": 4,
+          "order": 0
+        }
+      ],
+      "median_seconds": 0.20040191602311097,
+      "min_seconds": 0.1984610409999732,
+      "max_seconds": 0.20882079200237058,
+      "stdev_seconds": 0.004133412207526749,
+      "throughput_mib_s": 71.58482707294415,
+      "median_peak_rss_mib": 26.203125
+    },
+    {
+      "dataset": "100000-unique",
+      "mode": "all",
+      "tool": "jq",
+      "command": [
+        "/usr/bin/jq",
+        "-Rnc",
+        "--arg",
+        "mode",
+        "all",
+        "--arg",
+        "source",
+        "/Users/yashashvis/Documents/Codex/2026-12-27/r/work/benchmark-data/100000-unique.jsonl",
+        "--argjson",
+        "limit",
+        "10000",
+        "-f",
+        "/Users/yashashvis/Documents/Codex/2026-12-27/r/outputs/logs/benchmarks/report.jq",
+        "/Users/yashashvis/Documents/Codex/2026-12-27/r/work/benchmark-data/100000-unique.jsonl"
+      ],
+      "verification": {
+        "lines": 100000,
+        "matched": 100000,
+        "retained": 10000,
+        "groups": 10000,
+        "dropped": 90000,
+        "exact_report_equality": true
+      },
+      "samples": [
+        {
+          "seconds": 1.4333876250020694,
+          "peak_rss_mib": 27.28125,
+          "user_seconds": 1.4206699999999999,
+          "system_seconds": 0.009495,
+          "trial": 0,
+          "order": 0
+        },
+        {
+          "seconds": 1.4443460410111584,
+          "peak_rss_mib": 27.296875,
+          "user_seconds": 1.434058,
+          "system_seconds": 0.007906999999999999,
+          "trial": 1,
+          "order": 0
+        },
+        {
+          "seconds": 1.5101067499781493,
+          "peak_rss_mib": 27.28125,
+          "user_seconds": 1.498713,
+          "system_seconds": 0.009058,
+          "trial": 2,
+          "order": 1
+        },
+        {
+          "seconds": 1.4826613749901298,
+          "peak_rss_mib": 27.296875,
+          "user_seconds": 1.470297,
+          "system_seconds": 0.009807999999999999,
+          "trial": 3,
+          "order": 2
+        },
+        {
+          "seconds": 1.4237329159805086,
+          "peak_rss_mib": 27.296875,
+          "user_seconds": 1.410846,
+          "system_seconds": 0.008863,
+          "trial": 4,
+          "order": 1
+        }
+      ],
+      "median_seconds": 1.4443460410111584,
+      "min_seconds": 1.4237329159805086,
+      "max_seconds": 1.5101067499781493,
+      "stdev_seconds": 0.03635293285068259,
+      "throughput_mib_s": 9.932340378457994,
+      "median_peak_rss_mib": 27.296875
+    },
+    {
+      "dataset": "100000-unique",
+      "mode": "search",
+      "tool": "logs",
+      "command": [
+        "/Users/yashashvis/Documents/Codex/2026-12-27/r/outputs/logs/build/logs",
+        "/Users/yashashvis/Documents/Codex/2026-12-27/r/work/benchmark-data/100000-unique.jsonl",
+        "--limit",
+        "10000",
+        "--json",
+        "--search",
+        "timeout"
+      ],
+      "verification": {
+        "lines": 100000,
+        "matched": 12500,
+        "retained": 10000,
+        "groups": 10000,
+        "dropped": 2500,
+        "exact_report_equality": true
+      },
+      "samples": [
+        {
+          "seconds": 0.07030945798032917,
+          "peak_rss_mib": 20.0,
+          "user_seconds": 0.06291,
+          "system_seconds": 0.004582999999999999,
+          "trial": 0,
+          "order": 0
+        },
+        {
+          "seconds": 0.0676339170022402,
+          "peak_rss_mib": 19.953125,
+          "user_seconds": 0.060337999999999996,
+          "system_seconds": 0.0041659999999999996,
+          "trial": 1,
+          "order": 2
+        },
+        {
+          "seconds": 0.06788879199302755,
+          "peak_rss_mib": 19.96875,
+          "user_seconds": 0.060945,
+          "system_seconds": 0.004117,
+          "trial": 2,
+          "order": 0
+        },
+        {
+          "seconds": 0.06858787499368191,
+          "peak_rss_mib": 19.96875,
+          "user_seconds": 0.060855,
+          "system_seconds": 0.004383,
+          "trial": 3,
+          "order": 1
+        },
+        {
+          "seconds": 0.06937750001088716,
+          "peak_rss_mib": 20.0,
+          "user_seconds": 0.061377999999999995,
+          "system_seconds": 0.0042049999999999995,
+          "trial": 4,
+          "order": 2
+        }
+      ],
+      "median_seconds": 0.06858787499368191,
+      "min_seconds": 0.0676339170022402,
+      "max_seconds": 0.07030945798032917,
+      "stdev_seconds": 0.0010998657207740986,
+      "throughput_mib_s": 209.1584920063868,
+      "median_peak_rss_mib": 19.96875
+    },
+    {
+      "dataset": "100000-unique",
+      "mode": "search",
+      "tool": "python",
+      "command": [
+        "/opt/homebrew/opt/python@3.13/bin/python3.13",
+        "/Users/yashashvis/Documents/Codex/2026-12-27/r/outputs/logs/benchmarks/reference.py",
+        "/Users/yashashvis/Documents/Codex/2026-12-27/r/work/benchmark-data/100000-unique.jsonl",
+        "search",
+        "10000"
+      ],
+      "verification": {
+        "lines": 100000,
+        "matched": 12500,
+        "retained": 10000,
+        "groups": 10000,
+        "dropped": 2500,
+        "exact_report_equality": true
+      },
+      "samples": [
+        {
+          "seconds": 0.22304583300137892,
+          "peak_rss_mib": 26.078125,
+          "user_seconds": 0.209563,
+          "system_seconds": 0.009126,
+          "trial": 0,
+          "order": 1
+        },
+        {
+          "seconds": 0.21063225000398234,
+          "peak_rss_mib": 26.1875,
+          "user_seconds": 0.198318,
+          "system_seconds": 0.008202,
+          "trial": 1,
+          "order": 1
+        },
+        {
+          "seconds": 0.21234425000147894,
+          "peak_rss_mib": 26.140625,
+          "user_seconds": 0.199074,
+          "system_seconds": 0.008126,
+          "trial": 2,
+          "order": 2
+        },
+        {
+          "seconds": 0.21420024998951703,
+          "peak_rss_mib": 26.125,
+          "user_seconds": 0.199487,
+          "system_seconds": 0.008128,
+          "trial": 3,
+          "order": 0
+        },
+        {
+          "seconds": 0.21214049999252893,
+          "peak_rss_mib": 26.109375,
+          "user_seconds": 0.199046,
+          "system_seconds": 0.008367,
+          "trial": 4,
+          "order": 0
+        }
+      ],
+      "median_seconds": 0.21234425000147894,
+      "min_seconds": 0.21063225000398234,
+      "max_seconds": 0.22304583300137892,
+      "stdev_seconds": 0.004957099728564308,
+      "throughput_mib_s": 67.55886492570983,
+      "median_peak_rss_mib": 26.125
+    },
+    {
+      "dataset": "100000-unique",
+      "mode": "search",
+      "tool": "jq",
+      "command": [
+        "/usr/bin/jq",
+        "-Rnc",
+        "--arg",
+        "mode",
+        "search",
+        "--arg",
+        "source",
+        "/Users/yashashvis/Documents/Codex/2026-12-27/r/work/benchmark-data/100000-unique.jsonl",
+        "--argjson",
+        "limit",
+        "10000",
+        "-f",
+        "/Users/yashashvis/Documents/Codex/2026-12-27/r/outputs/logs/benchmarks/report.jq",
+        "/Users/yashashvis/Documents/Codex/2026-12-27/r/work/benchmark-data/100000-unique.jsonl"
+      ],
+      "verification": {
+        "lines": 100000,
+        "matched": 12500,
+        "retained": 10000,
+        "groups": 10000,
+        "dropped": 2500,
+        "exact_report_equality": true
+      },
+      "samples": [
+        {
+          "seconds": 1.4168462499801535,
+          "peak_rss_mib": 27.609375,
+          "user_seconds": 1.397822,
+          "system_seconds": 0.010417,
+          "trial": 0,
+          "order": 2
+        },
+        {
+          "seconds": 1.3824090419802815,
+          "peak_rss_mib": 27.421875,
+          "user_seconds": 1.370165,
+          "system_seconds": 0.008593,
+          "trial": 1,
+          "order": 0
+        },
+        {
+          "seconds": 1.3631221669784281,
+          "peak_rss_mib": 27.421875,
+          "user_seconds": 1.350749,
+          "system_seconds": 0.009078,
+          "trial": 2,
+          "order": 1
+        },
+        {
+          "seconds": 1.395493499992881,
+          "peak_rss_mib": 27.421875,
+          "user_seconds": 1.382731,
+          "system_seconds": 0.009393,
+          "trial": 3,
+          "order": 2
+        },
+        {
+          "seconds": 1.363543249986833,
+          "peak_rss_mib": 27.421875,
+          "user_seconds": 1.350856,
+          "system_seconds": 0.009375,
+          "trial": 4,
+          "order": 1
+        }
+      ],
+      "median_seconds": 1.3824090419802815,
+      "min_seconds": 1.3631221669784281,
+      "max_seconds": 1.4168462499801535,
+      "stdev_seconds": 0.022734722137461708,
+      "throughput_mib_s": 10.377345682758996,
+      "median_peak_rss_mib": 27.421875
+    },
+    {
+      "dataset": "100000-unique",
+      "mode": "where",
+      "tool": "logs",
+      "command": [
+        "/Users/yashashvis/Documents/Codex/2026-12-27/r/outputs/logs/build/logs",
+        "/Users/yashashvis/Documents/Codex/2026-12-27/r/work/benchmark-data/100000-unique.jsonl",
+        "--limit",
+        "10000",
+        "--json",
+        "--where",
+        "status >= 500"
+      ],
+      "verification": {
+        "lines": 100000,
+        "matched": 25000,
+        "retained": 10000,
+        "groups": 10000,
+        "dropped": 15000,
+        "exact_report_equality": true
+      },
+      "samples": [
+        {
+          "seconds": 0.08428379200631753,
+          "peak_rss_mib": 20.65625,
+          "user_seconds": 0.076171,
+          "system_seconds": 0.003922999999999999,
+          "trial": 0,
+          "order": 1
+        },
+        {
+          "seconds": 0.09056191699346527,
+          "peak_rss_mib": 20.65625,
+          "user_seconds": 0.08333499999999999,
+          "system_seconds": 0.004691,
+          "trial": 1,
+          "order": 0
+        },
+        {
+          "seconds": 0.08348600001772866,
+          "peak_rss_mib": 20.65625,
+          "user_seconds": 0.075776,
+          "system_seconds": 0.004169,
+          "trial": 2,
+          "order": 0
+        },
+        {
+          "seconds": 0.08381916698999703,
+          "peak_rss_mib": 20.640625,
+          "user_seconds": 0.076144,
+          "system_seconds": 0.0042239999999999995,
+          "trial": 3,
+          "order": 0
+        },
+        {
+          "seconds": 0.08396679200814106,
+          "peak_rss_mib": 20.609375,
+          "user_seconds": 0.076496,
+          "system_seconds": 0.004333,
+          "trial": 4,
+          "order": 0
+        }
+      ],
+      "median_seconds": 0.08396679200814106,
+      "min_seconds": 0.08348600001772866,
+      "max_seconds": 0.09056191699346527,
+      "stdev_seconds": 0.0029980043142081524,
+      "throughput_mib_s": 170.85012015476516,
+      "median_peak_rss_mib": 20.65625
+    },
+    {
+      "dataset": "100000-unique",
+      "mode": "where",
+      "tool": "python",
+      "command": [
+        "/opt/homebrew/opt/python@3.13/bin/python3.13",
+        "/Users/yashashvis/Documents/Codex/2026-12-27/r/outputs/logs/benchmarks/reference.py",
+        "/Users/yashashvis/Documents/Codex/2026-12-27/r/work/benchmark-data/100000-unique.jsonl",
+        "where",
+        "10000"
+      ],
+      "verification": {
+        "lines": 100000,
+        "matched": 25000,
+        "retained": 10000,
+        "groups": 10000,
+        "dropped": 15000,
+        "exact_report_equality": true
+      },
+      "samples": [
+        {
+          "seconds": 0.2143875420151744,
+          "peak_rss_mib": 26.421875,
+          "user_seconds": 0.198322,
+          "system_seconds": 0.008702999999999999,
+          "trial": 0,
+          "order": 2
+        },
+        {
+          "seconds": 0.23371387500083074,
+          "peak_rss_mib": 26.390625,
+          "user_seconds": 0.211442,
+          "system_seconds": 0.011327,
+          "trial": 1,
+          "order": 1
+        },
+        {
+          "seconds": 0.20304154200130142,
+          "peak_rss_mib": 26.546875,
+          "user_seconds": 0.18892499999999998,
+          "system_seconds": 0.008185,
+          "trial": 2,
+          "order": 1
+        },
+        {
+          "seconds": 0.20313179201912135,
+          "peak_rss_mib": 26.453125,
+          "user_seconds": 0.189492,
+          "system_seconds": 0.008222,
+          "trial": 3,
+          "order": 2
+        },
+        {
+          "seconds": 0.20066933301859535,
+          "peak_rss_mib": 26.359375,
+          "user_seconds": 0.188434,
+          "system_seconds": 0.007794,
+          "trial": 4,
+          "order": 1
+        }
+      ],
+      "median_seconds": 0.20313179201912135,
+      "min_seconds": 0.20066933301859535,
+      "max_seconds": 0.23371387500083074,
+      "stdev_seconds": 0.013778274238519959,
+      "throughput_mib_s": 70.62280286608544,
+      "median_peak_rss_mib": 26.421875
+    },
+    {
+      "dataset": "100000-unique",
+      "mode": "where",
+      "tool": "jq",
+      "command": [
+        "/usr/bin/jq",
+        "-Rnc",
+        "--arg",
+        "mode",
+        "where",
+        "--arg",
+        "source",
+        "/Users/yashashvis/Documents/Codex/2026-12-27/r/work/benchmark-data/100000-unique.jsonl",
+        "--argjson",
+        "limit",
+        "10000",
+        "-f",
+        "/Users/yashashvis/Documents/Codex/2026-12-27/r/outputs/logs/benchmarks/report.jq",
+        "/Users/yashashvis/Documents/Codex/2026-12-27/r/work/benchmark-data/100000-unique.jsonl"
+      ],
+      "verification": {
+        "lines": 100000,
+        "matched": 25000,
+        "retained": 10000,
+        "groups": 10000,
+        "dropped": 15000,
+        "exact_report_equality": true
+      },
+      "samples": [
+        {
+          "seconds": 1.138690834020963,
+          "peak_rss_mib": 27.390625,
+          "user_seconds": 1.127347,
+          "system_seconds": 0.008388999999999999,
+          "trial": 0,
+          "order": 0
+        },
+        {
+          "seconds": 1.1516606250079349,
+          "peak_rss_mib": 27.390625,
+          "user_seconds": 1.138705,
+          "system_seconds": 0.009903,
+          "trial": 1,
+          "order": 2
+        },
+        {
+          "seconds": 1.1379840419976972,
+          "peak_rss_mib": 27.390625,
+          "user_seconds": 1.125078,
+          "system_seconds": 0.008841,
+          "trial": 2,
+          "order": 2
+        },
+        {
+          "seconds": 1.146647124987794,
+          "peak_rss_mib": 27.390625,
+          "user_seconds": 1.133693,
+          "system_seconds": 0.009297999999999999,
+          "trial": 3,
+          "order": 1
+        },
+        {
+          "seconds": 1.1333941249758936,
+          "peak_rss_mib": 27.390625,
+          "user_seconds": 1.120424,
+          "system_seconds": 0.009073,
+          "trial": 4,
+          "order": 2
+        }
+      ],
+      "median_seconds": 1.138690834020963,
+      "min_seconds": 1.1333941249758936,
+      "max_seconds": 1.1516606250079349,
+      "stdev_seconds": 0.007340572896753714,
+      "throughput_mib_s": 12.598447335299245,
+      "median_peak_rss_mib": 27.390625
+    },
+    {
+      "dataset": "100000-unique",
+      "mode": "raw-search-only",
+      "tool": "rg",
+      "command": [
+        "/Applications/ChatGPT.app/Contents/Resources/codex-cli/codex-path/rg",
+        "--no-config",
+        "-i",
+        "-F",
+        "-c",
+        "timeout",
+        "/Users/yashashvis/Documents/Codex/2026-12-27/r/work/benchmark-data/100000-unique.jsonl"
+      ],
+      "samples": [
+        {
+          "seconds": 0.00944283400895074,
+          "peak_rss_mib": 4.0625,
+          "user_seconds": 0.005287,
+          "system_seconds": 0.002029
+        },
+        {
+          "seconds": 0.00979216699488461,
+          "peak_rss_mib": 4.140625,
+          "user_seconds": 0.00516,
+          "system_seconds": 0.002163
+        },
+        {
+          "seconds": 0.009613541013095528,
+          "peak_rss_mib": 4.171875,
+          "user_seconds": 0.005353999999999999,
+          "system_seconds": 0.0021509999999999997
+        },
+        {
+          "seconds": 0.009438374981982633,
+          "peak_rss_mib": 4.109375,
+          "user_seconds": 0.005275,
+          "system_seconds": 0.001926
+        },
+        {
+          "seconds": 0.009240582992788404,
+          "peak_rss_mib": 4.125,
+          "user_seconds": 0.005297,
+          "system_seconds": 0.002025
+        }
+      ],
+      "median_seconds": 0.00944283400895074,
+      "min_seconds": 0.009240582992788404,
+      "max_seconds": 0.00979216699488461,
+      "stdev_seconds": 0.00020764431225947866,
+      "throughput_mib_s": 1519.2193879510046,
+      "median_peak_rss_mib": 4.125
+    }
+  ],
+  "finished_utc": "2026-12-27T08:48:45.625851+00:00"
+}
