@@ -1,0 +1,6 @@
+.DS_Store
+.blood/
+.cache/
+.toolchain/
+build/
+*.log
