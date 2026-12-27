@@ -57,12 +57,14 @@ Limits and interpretation:
 
 ## Benchmarks
 
-Median of five warm-cache runs over 1 million JSONL records (137.7 MiB). Each implementation scans the entire file, retains the first 10,000 matches, and generates an equivalent grouped JSON report. Outputs were verified to match.
+Median of five warm-cache, fresh-process runs over 1 million synthetic JSONL records (137.7 MiB), including startup and file loading. Each workflow groups the first 10,000 matching records; group counts were verified to match.
 
-| Workload | logs | Python recipe | jq recipe |
-| --- | ---: | ---: | ---: |
-| Scan and group | **0.517 s** | 1.095 s | 9.515 s |
-| Search and group | **0.541 s** | 1.256 s | 8.630 s |
-| Numeric filter and group | **0.680 s** | 1.126 s | 6.359 s |
+| Batch workload | logs 0.1.0 | lnav 0.14.1 | Miller 6.25.0 | jq 1.7.1 + Unix tools |
+| --- | ---: | ---: | ---: | ---: |
+| Scan and group | **0.544 s** | 0.965 s | 3.260 s | 2.776 s |
+| Search `timeout` and group | **0.579 s** | 1.103 s | 3.580 s | 5.442 s |
+| Filter `status >= 500` and group | **0.726 s** | 1.041 s | 3.355 s | 2.244 s |
 
-Results compare these specific workloads and recipes; they are not general language or tool rankings.
+logs uses `--groups`; lnav uses headless SQL with the JSONL schema configured; Miller uses its filter and grouping commands; the jq workflow uses `awk`, `sort`, and `uniq`. logs, Miller, and jq scan the entire input. lnav indexes the entire input before querying, providing a full browsing index while logs retains at most 10,000 matches. These timings compare bounded batch queries, not full-dataset aggregation or interactive feature parity.
+
+Text-only baseline: ripgrep 16.0.0 counted `timeout` matches in **0.055 s**, without JSON parsing or grouping.
