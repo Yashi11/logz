@@ -1,4 +1,4 @@
-# logs
+# logz
 
 A log investigation CLI written in [Blood](https://github.com/anomalyco/blood).
 
@@ -7,8 +7,8 @@ Read JSONL and plain text, filter noisy records, and rank recurring message patt
 ```sh
 sh scripts/setup.sh
 sh scripts/check.sh
-./build/logs examples/demo.jsonl --groups
-./build/logs examples/demo.jsonl --interactive
+./build/logz examples/demo.jsonl --groups
+./build/logz examples/demo.jsonl --interactive
 ```
 
 Setup downloads the official toolchain into `.toolchain/` and verifies its archive against the release SHA-256 manifest. It needs `curl`, `tar`, Python 3.11+, and Clang 16+. The native UI libraries are not required. The check script runs Blood tests, check, lint, build, and Python CLI integration checks. Use `BLOOD_BIN=/absolute/path/to/blood sh scripts/check.sh` with an existing compiler. Compiler caches live under the system temporary directory because Blood refuses caches inside a checkout.
@@ -16,15 +16,15 @@ Setup downloads the official toolchain into `.toolchain/` and verifies its archi
 Validated on macOS Apple Silicon. The setup script also selects Linux x86-64/arm64 archives; Linux execution has not been validated. See Blood's [platform requirements](https://github.com/anomalyco/blood#readme).
 
 ```sh
-./build/logs server.jsonl --search timeout --level error
-./build/logs server.jsonl --where 'status >= 500'
-./build/logs server.jsonl --where 'service = api'
-./build/logs server.jsonl --where 'http.status >= 500' --json
-./build/logs api.jsonl worker.jsonl --groups
-docker logs my-app 2>&1 | ./build/logs - --groups
+./build/logz server.jsonl --search timeout --level error
+./build/logz server.jsonl --where 'status >= 500'
+./build/logz server.jsonl --where 'service = api'
+./build/logz server.jsonl --where 'http.status >= 500' --json
+./build/logz api.jsonl worker.jsonl --groups
+docker logs my-app 2>&1 | ./build/logz - --groups
 ```
 
-Run `./build/logs --help` for all options. File paths starting with `-` can follow `--`. The operand `-` always means stdin, including after `--` (use `./-` for a file literally named `-`). Files are consumed in argument order. stdin is consumed to EOF; this version does not follow a live stream interactively.
+Run `./build/logz --help` for all options. File paths starting with `-` can follow `--`. The operand `-` always means stdin, including after `--` (use `./-` for a file literally named `-`). Files are consumed in argument order. stdin is consumed to EOF; this version does not follow a live stream interactively.
 
 Filters combine with AND. Search ignores ASCII case and searches the original line. Severity is a minimum threshold: `trace`, `debug`, `info`, `warn`, `error`, `fatal`. Unknown severity is included without a threshold and excluded when one is set. JSON aliases are `level`/`severity`/`log.level`, `message`/`msg`/`log`, and `timestamp`/`time`/`ts`/`@timestamp`. Plain text uses severity words separated by spaces, brackets, or colons; it does not parse logfmt, numeric severity conventions, or stack traces as multiline records.
 
@@ -59,12 +59,12 @@ Limits and interpretation:
 
 Median of five warm-cache, fresh-process runs over 1 million synthetic JSONL records (137.7 MiB), including startup and file loading. Each workflow groups the first 10,000 matching records; group counts were verified to match.
 
-| Batch workload | logs 0.1.0 | lnav 0.14.1 | Miller 6.25.0 | jq 1.7.1 + Unix tools |
+| Batch workload | logz 0.1.0 | lnav 0.14.1 | Miller 6.25.0 | jq 1.7.1 + Unix tools |
 | --- | ---: | ---: | ---: | ---: |
 | Scan and group | **0.544 s** | 0.965 s | 3.260 s | 2.776 s |
 | Search `timeout` and group | **0.579 s** | 1.103 s | 3.580 s | 5.442 s |
 | Filter `status >= 500` and group | **0.726 s** | 1.041 s | 3.355 s | 2.244 s |
 
-logs uses `--groups`; lnav uses headless SQL with the JSONL schema configured; Miller uses its filter and grouping commands; the jq workflow uses `awk`, `sort`, and `uniq`. logs, Miller, and jq scan the entire input. lnav indexes the entire input before querying, providing a full browsing index while logs retains at most 10,000 matches. These timings compare bounded batch queries, not full-dataset aggregation or interactive feature parity.
+logz uses `--groups`; lnav uses headless SQL with the JSONL schema configured; Miller uses its filter and grouping commands; the jq workflow uses `awk`, `sort`, and `uniq`. logz, Miller, and jq scan the entire input. lnav indexes the entire input before querying, providing a full browsing index while logz retains at most 10,000 matches. These timings compare bounded batch queries, not full-dataset aggregation or interactive feature parity.
 
 Text-only baseline: ripgrep 16.0.0 counted `timeout` matches in **0.055 s**, without JSON parsing or grouping.

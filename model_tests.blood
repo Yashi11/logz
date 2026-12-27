@@ -1,4 +1,4 @@
-namespace logs
+namespace logz
 
 test "JSON aliases nested fields and escaped message" {
     let record = parse_record(r#"{"severity":"WARNING","msg":"hello\n世界","time":"2026-12-27"}"#, "app", 7)

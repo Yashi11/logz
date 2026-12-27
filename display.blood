@@ -1,4 +1,4 @@
-namespace logs
+namespace logz
 
 priv fn clipped(text: str, width: u64) -> str {
     let clean = safe(text)
@@ -7,7 +7,7 @@ priv fn clipped(text: str, width: u64) -> str {
 }
 
 priv fn render(report: Report, groups: bool, offset: u64, page: u64) -> str {
-    let out = "logs · ${report.lines} lines · ${report.matched} matched · ${report.records.len()} retained\n"
+    let out = "logz · ${report.lines} lines · ${report.matched} matched · ${report.records.len()} retained\n"
     if report.oversized + report.invalid_utf8 + report.dropped > 0 {
         out.push("ATTENTION: ${report.oversized} oversized lines, ${report.invalid_utf8} invalid UTF-8 lines skipped; ${report.dropped} matches not retained\n")
     }
@@ -40,7 +40,7 @@ priv fn browse(report: Report) needs { std.sys.Stdio } fails { std.sys.IoError }
     let level = ""
     let visible = report.clone()
     loop {
-        std.sys.Stdio.write_out("\n${render(visible, groups, offset, 15)}\n[n]ext [p]revious [g]roups [r]ecords [o NUMBER] original [/TEXT] search [l LEVEL] severity [q]uit\nlogs> ")?
+        std.sys.Stdio.write_out("\n${render(visible, groups, offset, 15)}\n[n]ext [p]revious [g]roups [r]ecords [o NUMBER] original [/TEXT] search [l LEVEL] severity [q]uit\nlogz> ")?
         input.clear()
         if std.sys.Stdio.read_in_max(mut input, 4096)? == 0 { break }
         let command = (input.to_str() ?? "").trim()

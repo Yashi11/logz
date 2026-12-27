@@ -1,4 +1,4 @@
-namespace logs
+namespace logz
 
 @derive(std.Json)
 priv struct Record {

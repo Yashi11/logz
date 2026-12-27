@@ -1,4 +1,4 @@
-namespace logs
+namespace logz
 
 priv const MAX_LINE: u64 = 1048576
 priv const MAX_RETAINED_BYTES: u64 = 67108864

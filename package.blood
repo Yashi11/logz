@@ -1,7 +1,7 @@
 Package {
-    name: "logs"
+    name: "logz"
     version: "0.1.0"
-    entry: "logs.main"
+    entry: "logz.main"
     toolchain: "0.0.25"
     caps: [.Fs, .Env, .Stdio]
 }

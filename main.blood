@@ -1,4 +1,4 @@
-namespace logs
+namespace logz
 
 @derive(cli.Command)
 priv struct Args {
@@ -25,7 +25,7 @@ priv struct Args {
     @cli.Command(short: "V") priv version: bool,
 }
 
-priv const HELP: str = "logs 0.1.0 — investigate noisy logs\n\nUsage: logs [FILES...] [OPTIONS]\n\n  --search TEXT       case-insensitive substring search\n  --level LEVEL       minimum trace/debug/info/warn/error/fatal\n  --where EXPR        JSON field comparison, e.g. 'status >= 500'\n  --groups            rank normalized message patterns\n  --json              export report as JSON\n  --interactive       browse in a terminal (file input required)\n  --limit N           retain first N matches (default 10000, max 100000)\n  -h, --help          show help\n  -V, --version       show version\n\nWith no file, or -, read stdin to EOF. Filters combine with AND.\nExit: 0 matches found, 1 no matches, 2 usage/input error.\n"
+priv const HELP: str = "logz 0.1.0 — investigate noisy logs\n\nUsage: logz [FILES...] [OPTIONS]\n\n  --search TEXT       case-insensitive substring search\n  --level LEVEL       minimum trace/debug/info/warn/error/fatal\n  --where EXPR        JSON field comparison, e.g. 'status >= 500'\n  --groups            rank normalized message patterns\n  --json              export report as JSON\n  --interactive       browse in a terminal (file input required)\n  --limit N           retain first N matches (default 10000, max 100000)\n  -h, --help          show help\n  -V, --version       show version\n\nWith no file, or -, read stdin to EOF. Filters combine with AND.\nExit: 0 matches found, 1 no matches, 2 usage/input error.\n"
 
 priv struct Fault { priv message: str }
 
@@ -37,11 +37,11 @@ pub fn main() -> u8 {
                 code
             },
             Fault { message } => {
-                std.sys.Stdio.eprintln("logs: $message")
+                std.sys.Stdio.eprintln("logz: $message")
                 2
             },
             std.sys.IoError { kind, path, .. } => {
-                std.sys.Stdio.eprintln("logs: ${safe(path)}: ${kind.message()}")
+                std.sys.Stdio.eprintln("logz: ${safe(path)}: ${kind.message()}")
                 2
             },
         }
@@ -51,7 +51,7 @@ pub fn main() -> u8 {
 priv fn run() -> u8 needs { std.sys.Env, std.sys.Stdio, std.sys.Fs } fails { cli.Usage, Fault, std.sys.IoError } {
     let args = cli.parse<Args>(std.os.args())?
     if args.help { std.sys.Stdio.write_out(HELP)?; return 0 }
-    if args.version { std.sys.Stdio.write_out("logs 0.1.0\n")?; return 0 }
+    if args.version { std.sys.Stdio.write_out("logz 0.1.0\n")?; return 0 }
     if args.limit == 0 || args.limit > 100000 { fail Fault { message: "--limit must be 1..100000" } }
     if !args.level.is_empty() && severity(args.level) == 0 { fail Fault { message: "unknown --level; use trace/debug/info/warn/error/fatal" } }
     let predicate = parse_predicate(args.predicate)?

@@ -40,7 +40,7 @@ assert report(FIXTURE, '--search', 'does-not-exist', code=1)['matched'] == 0
 for args in [('--limit', '0'), ('--limit', '-1'), ('--level', 'oops'), ('--where', 'oops'), ('--where', 'status > nope'), ('--unknown',), ('/no/such/log',), ('--interactive', '-')]:
     run(*args, data=b'', code=2)
 assert b'Usage:' in run('--help').stdout
-assert b'0.1.0' in run('--version').stdout
+assert run('--version').stdout == b'logz 0.1.0\n'
 assert b'<n>' in run(FIXTURE, '--groups').stdout
 
 with tempfile.TemporaryDirectory() as tmp:
@@ -77,7 +77,7 @@ def terminal_session(interrupt=False):
                 output.extend(os.read(master, 65536))
 
     try:
-        expect(b'logs>')
+        expect(b'logz>')
         if interrupt:
             proc.send_signal(signal.SIGINT)
             proc.wait(timeout=5)
@@ -86,7 +86,7 @@ def terminal_session(interrupt=False):
                 output.clear()
                 os.write(master, command)
                 expect(expected)
-                expect(b'logs>')
+                expect(b'logz>')
             os.write(master, b'q\n')
             assert proc.wait(timeout=5) == 0
         assert termios.tcgetattr(slave) == before

@@ -7,9 +7,9 @@ if [ ! -x "$blood_bin" ]; then
   exit 2
 fi
 mkdir -p build .cache
-export XDG_CACHE_HOME="${TMPDIR:-/tmp}/blood-logs-cache-$(id -u)"
+export XDG_CACHE_HOME="${TMPDIR:-/tmp}/blood-logz-cache-$(id -u)"
 "$blood_bin" test
 "$blood_bin" check
 "$blood_bin" lint
-"$blood_bin" build -o build/logs
-python3 tests/integration.py "$PWD/build/logs"
+"$blood_bin" build -o build/logz
+python3 tests/integration.py "$PWD/build/logz"
